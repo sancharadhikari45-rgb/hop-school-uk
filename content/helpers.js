@@ -45,7 +45,9 @@ return {T,bank,pairs,textPairs,R,pick,shuf,num,how,ND,S,I,blocks,dots,groups,clo
 KIT.weeks=(subject,year)=>{
 const {R,pick,shuf,how} = KIT;
 const rows=s=>s.trim().split('\n').map(l=>l.split('|').map(x=>x.trim()));
-const up=s=>s[0].toUpperCase()+s.slice(1);
+/* code keeps its small letters: color: red, move(), def */
+const code=/^[a-z_.-]+(\(|: |$)/, words=/^(def|return|for|while|range|print|int|str|bool|if|else|elif|import|let)$/;
+const up=s=>subject==='computing'&&(/[(:_]/.test(s)&&code.test(s)||words.test(s))?s:s[0].toUpperCase()+s.slice(1);
 const c=(q,a,w,h)=>how({q,a:up(a),w:w.map(up)},[].concat(h));
 const wk=(t,tip,pic,sort,words,facts,level)=>{
   const G=sort?rows(sort).map(([k,l,h])=>({k,l:l.split(',').map(x=>x.trim()),h})):null, W=words?words.trim().split('\n').map(l=>l.split('=').map(x=>x.trim())):null, F=facts?rows(facts):null, m=[];
