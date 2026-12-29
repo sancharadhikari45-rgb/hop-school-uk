@@ -230,6 +230,8 @@ Which one is an opinion?|Dogs make the best pets.|Dogs have four legs.|Some dogs
 What does layout mean in a leaflet?|Headings, boxes and pictures|Lying down|The price|It guides the eye.`);
 const mixL=()=>[myth,dick,dream,temp,poet,goth,plot][KIT.R(0,6)](), mixW=()=>[essay,sent7,rhet,real,vocab,roots,hist][KIT.R(0,6)]();
 
+KIT.E7={essay,sent7,rhet,poet,goth,plot,roots,hist,vocab,real};
+
 COURSE[7].english=[
 /* ---- autumn term: myths, Dickens and the first essay ---- */
 wk('New school, new skills','Read closely, write clearly, say why.','','timet[able]/ible/abel lib[rary]/ary/rery sepa[rate]/rete/rait beg[inning]/ining/enning pref[erred]/ered/ferred dif[ferent]/ferant/erent int[eresting]/resting/risting poss[ession]/esion/ition','school',sent7,vocab,essay),

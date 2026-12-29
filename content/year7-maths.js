@@ -66,6 +66,8 @@ const flip=()=>{const x=R(1,4)*pick([1,-1]),y=R(1,4)*pick([1,-1]),v=R(0,1);retur
 const shift=()=>{const x=R(-3,2),y=R(-3,2),a=R(1,4)*pick([1,-1]),b=R(1,4)*pick([1,-1]);return C(`Move ${pt(ng(x),ng(y))} by the vector (${ng(a)} across, ${ng(b)} up). Where does it go?`,pt(ng(x+a),ng(y+b)),[pt(ng(x-a),ng(y-b)),pt(ng(x+b),ng(y+a)),pt(ng(x+a),ng(y-b))],[`x: ${ng(x)} ${T(a)} = ${ng(x+a)}`,`y: ${ng(y)} ${T(b)} = ${ng(y+b)}`],quad4([x,y,'A']))};
 const PI='Use π = 3.14.';
 
+KIT.H={trim,pw,SUP,t1,nx,br,lin,paral,venn,trap,cuboid,table,barC,expd,factz,solve2,pf,hl,stand,standS,sig,divF,parA};
+
 COURSE[7].maths=[
 /* ---- autumn term ---- */
 wk('Sequences and the nth term','The jump tells you the number in front of n.','running-shoe',nth,nth,term,isIn,fx(['What does n stand for in an nth term?','The place in the sequence','The next number','The size of the jump','n = 1 is the first term.'],['A sequence goes up by the same amount each time. What is it called?','Linear','Geometric','Random','Its points make a straight line on a graph.'],['The nth term is 10 − 3n. What happens to the numbers?','They go down by 3','They go up by 3','They stay the same','10 − 3 = 7, then 4, then 1.'])),
