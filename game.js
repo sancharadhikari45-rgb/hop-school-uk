@@ -21,9 +21,20 @@ const cv=$('stage'), main=cv.getContext('2d'); c=main;
 if(typeof EDITION==='object')for(const k in EDITION.words)U[k]=EDITION.words[k];
 const ED=typeof EDITION==='object'?EDITION:{key:'hop-school-v1',open:2};
 const KEY=ED.key;
-let save={course:{},mis:{},year:0,stars:0,best:{},exam:{},owned:['none'],hat:'none',who:'bunny',sound:true,lang:'en',name:''};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')save={...save,...s}}catch(e){}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+const EMPTY={course:{},mis:{},year:0,stars:0,best:{},exam:{},owned:['none'],hat:'none',who:'bunny',sound:true,lang:'en',name:'',week:null};
+/* one save for each player. The first player has the empty id, so progress from before accounts stays theirs */
+let playerIds=[''],slot='';
+try{const p=JSON.parse(localStorage.getItem(KEY+'-players'));if(p&&Array.isArray(p.ids)&&p.ids.includes('')){playerIds=p.ids.filter(x=>typeof x==='string');slot=playerIds.includes(p.now)?p.now:''}}catch(e){}
+const slotKey=id=>id?`${KEY}.${id}`:KEY;
+const loadSave=id=>{const e=JSON.parse(JSON.stringify(EMPTY));try{const s=JSON.parse(localStorage.getItem(slotKey(id)));if(s&&typeof s==='object')return{...e,...s}}catch(x){}return e};
+const keepPlayers=()=>{try{localStorage.setItem(KEY+'-players',JSON.stringify({ids:playerIds,now:slot}))}catch(e){}};
+let save=loadSave(slot);
+/* at is the time of the last real change, so two devices can tell which save is newer */
+const shape=()=>JSON.stringify({...save,at:0});let lastShape=shape();
+const keep=()=>{const s=shape();if(s!==lastShape){lastShape=s;save.at=Date.now();CLOUD.soon()}keep.quiet()};
+keep.quiet=()=>{lastShape=shape();try{localStorage.setItem(slotKey(slot),JSON.stringify(save))}catch(e){}};
+/* stars go to the bank, and to this week's total for the circle */
+const earn=n=>{save.stars+=n;const m=monday(today());if(!save.week||save.week.m!==m)save.week={m,n:0};save.week.n+=n};
 /* lessons in a week of a course: 5, or 1 for the smaller subjects */
 const perWeek=(g,s)=>COURSE[g][s].days||5;
 const nLessons=(g,s)=>COURSE[g][s].length*perWeek(g,s), courseN=(g,s)=>(save.course[`${g}.${s}`]||{n:0}).n;
@@ -109,7 +120,7 @@ function begin(){wake();Object.assign(Z,{k:0,asked:-1,res:[],got:0,ended:0,tries
  mode=Z.lv.game;show('hud');hud();document.activeElement?.blur?.();({run:startRun,pop:startPop,river:startRiver,pairs:startPairs})[mode]()}
 function finish(){if(Z.ended)return;Z.ended=1;synth?.cancel();$('ask').classList.remove('on');const r=Z.res.filter((x,i)=>x&&!Z.qs[i].again).length,exam=Z.s==='exam',p=r/qCount();
  Z.score=mode==='pairs'?(Z.tries<=5*Z.round?3:Z.tries<=10*Z.round?2:1):p<(exam?.66:PASS)?0:p<.8?1:p<1?2:3;Z.right=r;
- save.stars+=Z.got;if(Z.score){if(exam)save.exam[Z.g]=Math.max(save.exam[Z.g]||0,Z.score);else if(Z.s==='mission'){const k=`${Z.g}.${Z.i}`;Z.prize=Z.i%3===2&&!missionDone(Math.floor(Z.i/3));save.mis[k]=Math.max(save.mis[k]||0,Z.score);if(Z.prize)save.stars+=30}else if(Z.s==='course')lessonDone();else{const k=`${Z.g}.${Z.s}.${Z.i}`;save.best[k]=Math.max(save.best[k]||0,Z.score)}}keep();Z.score?sfx.win():sfx.boing();
+ earn(Z.got);if(Z.score){if(exam)save.exam[Z.g]=Math.max(save.exam[Z.g]||0,Z.score);else if(Z.s==='mission'){const k=`${Z.g}.${Z.i}`;Z.prize=Z.i%3===2&&!missionDone(Math.floor(Z.i/3));save.mis[k]=Math.max(save.mis[k]||0,Z.score);if(Z.prize)earn(30)}else if(Z.s==='course')lessonDone();else{const k=`${Z.g}.${Z.s}.${Z.i}`;save.best[k]=Math.max(save.best[k]||0,Z.score)}}keep();Z.score?sfx.win():sfx.boing();
  if(Z.score)for(let i=0;i<60;i++)parts.push({x:VW*Math.random(),y:VH+Math.random()*80,vx:(Math.random()-.5)*80,vy:-60-Math.random()*120,l:2.5,c:['#ff4f7f','#ffd23f','#23b5a8','#a07ff0','#fff'][i%5],r:4+Math.random()*5,scr:1});
  const z=Z;setTimeout(()=>{if(z===Z&&mode!=='home')result()},1300)}
 function result(){const ok=Z.score>0;$('wt').textContent=ok?t('yes'):t('almost');$('wh').innerHTML=three(Z.score);$('wp').textContent=mode==='pairs'?t('pairsRes'):`${say2(Z.right)} / ${say2(qCount())} ${t('right')}${ok?'':'. '+t('tryb')}`;
@@ -219,7 +230,7 @@ function paintHome(){const w=WORLDS[0],m=VW/2,g=VH-Math.max(150,VH*.3);scenery(w
  const j=Math.max(0,Math.sin(T*3))*20;el(m,g+38,46-j*.6,8,'rgba(59,29,74,.2)');animal(save.who,m-8,g+36-j,1.750,{t:T,hat:save.hat,air:j>2,happy:1});weather(w,VW,VH,T,0)}
 function show(id){if(timeUp()&&id!=='timeup'){id='timeup';mode='home';on($('upPic'),()=>{animal(save.who,130,235,2,{t:.5,hat:save.hat,happy:1});animal('unicorn',285,235,1.700,{t:.5,happy:1,flip:1})})}shown=id;for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id||(s.id==='hud'&&(id==='pause'||id==='how'))||(id==='intro'&&s.id===backTo()));
  if($(id).classList.contains('sheet')){$(id).tabIndex=-1;$(id).focus({preventScroll:true})}} /* focus lets the arrow and Page Down keys scroll */
-function go(id){sfx.tap();synth?.cancel();if(mode==='race'||id!=='race')leaveRace();mode='home';$('toast').className='';paused=false;$('field').innerHTML='';$('ask').classList.remove('on');$('cards').classList.remove('on');({countries:countriesUI,grades:gradesUI,subjects:subjectsUI,levels:levelsUI,dress:dressUI,weeks:weeksUI,missions:missionsUI,race:raceUI}[id]||(()=>{}))();document.querySelectorAll('.bank').forEach(b=>b.textContent=save.stars);show(id);$(id).scrollTop=0}
+function go(id){sfx.tap();synth?.cancel();if(mode==='race'||id!=='race')leaveRace();mode='home';$('toast').className='';paused=false;$('field').innerHTML='';$('ask').classList.remove('on');$('cards').classList.remove('on');({countries:countriesUI,grades:gradesUI,subjects:subjectsUI,levels:levelsUI,dress:dressUI,weeks:weeksUI,missions:missionsUI,race:raceUI,players:playersUI}[id]||(()=>{}))();document.querySelectorAll('.bank').forEach(b=>b.textContent=save.stars);show(id);$(id).scrollTop=0}
 function on(k,f){const o=c;c=k.getContext('2d');c.save();c.clearRect(0,0,k.width,k.height);f();c.restore();c=o}
 /* the first choice: which country's school? Only an open country has years to play */
 function countriesUI(){$('cGrid').innerHTML=COUNTRIES.map(c=>`<button class="card" aria-disabled="${!c.open}">${flag(c.id)}<span class="cap"><span>${c.n}</span><small>${c.open?'Ready to play':c.next?'Coming next':'Coming soon'}</small></span></button>`).join('');
@@ -254,7 +265,7 @@ let clockNow=readTime();used=clockNow.s;
 const timeLeft=()=>Math.max(0,DAILY_MINUTES*60-used), timeUp=()=>timeLeft()<=0;
 function tick(d){if(clockNow.d<today())clockNow={d:today(),s:0};else clockNow.s=Math.max(clockNow.s,readTime().s)+d;const was=used;used=clockNow.s;try{localStorage.setItem(TK,JSON.stringify(clockNow))}catch(e){}
  $('left').textContent=`${Math.ceil(timeLeft()/60)} ${t('left')}`;for(const m of[5,1])if(was<(DAILY_MINUTES-m)*60&&used>=(DAILY_MINUTES-m)*60)toast(`${m} minute${m>1?'s':''} left today.`);
- if(timeUp()&&shown!=='timeup'){if(mode!=='home'&&mode!=='race'&&!Z.ended)save.stars+=Z.got||0;keep();go('home')}else if(!timeUp()&&shown==='timeup')show('home')}
+ if(timeUp()&&shown!=='timeup'){if(mode!=='home'&&mode!=='race'&&!Z.ended)earn(Z.got||0);keep();go('home')}else if(!timeUp()&&shown==='timeup')show('home')}
 setInterval(()=>{if(!document.hidden)tick(1)},1000);
 function toast(s,html){const e=$('toast');if(!s)return;html?e.innerHTML=s:e.textContent=s;e.className='on';clearTimeout(toastT);toastT=setTimeout(()=>e.className='',html?2200:4000)}
 function levelsUI(){const L=GRADE_LEVELS[curG][curS],lg=langOf(curS);$('lTitle').textContent=say2(SUBJECT[curS].n);
@@ -269,9 +280,9 @@ function dressUI(){document.querySelectorAll('.bank').forEach(b=>b.textContent=s
  [...$('who').children].forEach((b,i)=>{const k=HEROES[i][0];on(b.firstChild,()=>animal(k,54,118,1.120,{t:.5}));b.onclick=()=>{if(b.className==='shut'){msg=`Finish mission ${HEROES[i][2]+1} to play as ${HEROES[i][1]}.`;sfx.oops();return dressUI()}save.who=k;keep();sfx.hop();dressUI();$('who').children[i].focus({preventScroll:true})}});
  [...$('hats').children].forEach((b,i)=>{const[k,n,p]=HATS[i];on(b.firstChild,()=>{if(k==='none')line(8,'#d9c3e6',()=>{c.arc(64,64,30,0,TAU);c.moveTo(43,43);c.lineTo(85,85)});else{const s=k==='shades'?2.300:1.600;c.translate(k==='shades'?22:54,k==='shades'||k==='bow'||k==='flower'?186:206);c.scale(s,s);hat(k)}});
   b.onclick=()=>{if(save.owned.includes(k)){save.hat=k;sfx.hop()}else if(save.stars>=p){save.stars-=p;save.owned.push(k);save.hat=k;sfx.yes();msg=t('mine')}else{msg=`${t('needs')} ${say2(p-save.stars)}`;sfx.oops()}keep();dressUI();$('hats').children[i].focus({preventScroll:true})}})}
-$('bPlay').onclick=()=>{wake();go('countries')};$('bDress').onclick=()=>{wake();go('dress')};$('bMis').onclick=()=>{wake();go('missions')};$('bRace').onclick=()=>{wake();go('race')};$('bMore').onclick=()=>go('levels');$('bLang').onclick=()=>{save.lang=save.lang==='en'?'ne':'en';keep();words();wake();sfx.tap()};
+$('bPlay').onclick=()=>{wake();go('countries')};$('bDress').onclick=()=>{wake();go('dress')};$('bMis').onclick=()=>{wake();go('missions')};$('bRace').onclick=()=>{wake();go('race')};$('bWho').onclick=()=>{wake();go('players')};$('bMore').onclick=()=>go('levels');$('bLang').onclick=()=>{save.lang=save.lang==='en'?'ne':'en';keep();words();wake();sfx.tap()};
 const pause=()=>{if(mode!=='home'&&!paused&&!Z.ended&&shown==='hud'){paused=true;synth?.cancel();show('pause')}},resume=()=>{paused=false;show('hud');document.activeElement?.blur?.()};
-$('bPause').onclick=pause;$('bGo').onclick=resume;$('bQuit').onclick=()=>{if(mode==='race')return go('race');save.stars+=Z.got;keep();go(backTo())};
+$('bPause').onclick=pause;$('bGo').onclick=resume;$('bQuit').onclick=()=>{if(mode==='race')return go('race');earn(Z.got);keep();go(backTo())};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();hop()});
 addEventListener('keydown',e=>{if(mode==='home'||shown==='win')return;if(shown==='how'){if(e.key==='Escape')$('bGot').click();return}if(e.key==='Escape')return paused?resume():pause();if(paused)return;
  if(/^[1-3]$/.test(e.key)){const b=(mode==='run'||mode==='race'?$('tiles'):$('field')).children[e.key-1];if(b)b.click();return}
@@ -288,4 +299,4 @@ function paint(){c=main;c.setTransform(scale,0,0,scale,0,0);
 let last=0,acc=0,auto=true;
 function frame(n){requestAnimationFrame(frame);if(!auto)return;const d=Math.min(.1,(n-last)/1000);last=n;if(!paused){T+=d;music();if(mode!=='home'){acc+=d;while(acc>=1/60){update(1/60);acc-=1/60}}}paint()}
 /* called at the end of race.js, when every file is loaded */
-function boot(){addEventListener('resize',size);size();soundUI();words();show('home');tick(0);requestAnimationFrame(frame)}
+function boot(){usePlayer(slot);addEventListener('resize',size);size();soundUI();words();show('home');tick(0);requestAnimationFrame(frame)}

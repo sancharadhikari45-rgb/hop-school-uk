@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+
+    // A player's own progress. Only that player can read or change it.
+    match /players/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['save', 'at'])
+        && request.resource.data.save is string
+        && request.resource.data.save.size() < 200000
+        && request.resource.data.at is int;
+    }
+
+    // A circle of friends. You need its 6-letter code to find it. Nobody can list all circles.
+    match /circles/{code} {
+      function isOwner() { return get(/databases/$(db)/documents/circles/$(code)).data.by == request.auth.uid; }
+      function isInside() { return exists(/databases/$(db)/documents/circles/$(code)/members/$(request.auth.uid)); }
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && code.matches('^[2-9A-HJ-NP-Z]{6}$')
+        && request.resource.data.keys().hasOnly(['n', 'by'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n < 64;
+      allow delete: if signedIn() && resource.data.by == request.auth.uid;
+
+      // Members share only a made-up name, an animal and this week's stars.
+      match /members/{uid} {
+        allow read: if signedIn() && (request.auth.uid == uid || isInside());
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && exists(/databases/$(db)/documents/circles/$(code))
+          && request.resource.data.keys().hasOnly(['w', 'a', 'm', 's'])
+          && request.resource.data.w is int && request.resource.data.w >= 0 && request.resource.data.w < 8
+          && request.resource.data.a is int && request.resource.data.a >= 0 && request.resource.data.a < 8
+          && request.resource.data.m is int
+          && request.resource.data.s is int && request.resource.data.s >= 0 && request.resource.data.s < 100000;
+        allow delete: if signedIn() && (request.auth.uid == uid || isOwner());
+      }
+    }
+  }
+}
