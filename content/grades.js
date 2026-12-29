@@ -15,7 +15,7 @@ const SUBJECT = {
   re:       {n:'Religious education',  col:'#c08a2e', friend:'panda',    world:4}
 };
 const GRADES = {
-  //1:['maths','english','science','history','geography','computing','art','dt','music','pe','re'],
+  1:['maths','english','science','history','geography','computing','art','dt','music','pe','re'],
   2:['maths','english','science','history','geography','computing','art','dt','music','pe','re'],
   3:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re']};
 const GRADE_LEVELS = {};
