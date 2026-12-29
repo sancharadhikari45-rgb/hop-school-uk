@@ -44,7 +44,7 @@ const three=n=>[1,2,3].map(k=>k<=n?ico.star:ico.off).join('');
 const picture=p=>{if(typeof p==='function')p=p();if(!p)return'';if(p.svg)return p.svg;return PIC[p]?`<svg viewBox="0 0 32 32" aria-hidden="true">${PIC[p]}</svg>`:''};
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ico[e.dataset.i]);
 document.querySelectorAll('[data-go]').forEach(e=>{if(e.className==='round')e.innerHTML=ico.back;e.onclick=()=>go(e.dataset.go)});
-$('bPause').innerHTML=ico.pause;$('bSay').innerHTML=$('bSay2').innerHTML=ico.sound(true);
+$('bPause').innerHTML=ico.pause;$('bSay').innerHTML=$('bSay2').innerHTML=$('bSay3').innerHTML=ico.sound(true);
 
 /* ---------- sound, music and reading aloud ---------- */
 let ac,out,nextNote=0,beat=0;
@@ -56,8 +56,14 @@ const TUNE=[0,-1,2,4,-1,4,3,-1,2,-1,3,2,1,-1,0,-1,0,-1,2,4,-1,5,4,-1,3,-1,2,1,0,
 function music(){if(!ac||!save.sound||ac.state!=='running')return;const root=mode==='home'?0:[0,3,-2,5,2,-4][Z.world];if(nextNote<ac.currentTime)nextNote=ac.currentTime+.05;while(nextNote<ac.currentTime+.15){const n=TUNE[beat%32];if(n>=0)tone(N(SC[n]+root),.32,.045,'triangle',N(SC[n]+root),nextNote);if(beat%4===0)tone(N(BASS[(beat>>3)%4]+root-12),.5,.07,'sine',N(BASS[(beat>>3)%4]+root-12),nextNote);nextNote+=.2;beat++}}
 const synth=window.speechSynthesis; let voices=[];
 if(synth){const f=()=>voices=synth.getVoices();f();synth.addEventListener?.('voiceschanged',()=>{f();sayUI()})}
-const voice=l=>l==='ne'?voices.find(v=>/^ne/i.test(v.lang))||voices.find(v=>/^hi/i.test(v.lang)):voices.find(v=>/^en/i.test(v.lang)&&v.localService)||voices.find(v=>/^en/i.test(v.lang));
-function speak(s,l){const v=synth&&voice(l);if(!v)return;synth.cancel();const u=new SpeechSynthesisUtterance(s.replace(/_+/g,' ... ').replace(/−/g,l==='ne'?' घटाउ ':' minus ').replace(/×/g,l==='ne'?' गुणा ':' times ').replace(/÷/g,l==='ne'?' भाग ':' divided by '));u.voice=v;u.lang=v.lang;u.rate=.85;synth.speak(u)}
+const voice=l=>l==='fr'?voices.find(v=>/^fr.FR/i.test(v.lang))||voices.find(v=>/^fr/i.test(v.lang)):l==='ne'?voices.find(v=>/^ne/i.test(v.lang))||voices.find(v=>/^hi/i.test(v.lang)):voices.find(v=>/^en/i.test(v.lang)&&v.localService)||voices.find(v=>/^en/i.test(v.lang));
+/* fr lists the French words inside the text: a French voice reads those and the usual voice reads the rest */
+function speak(s,l,fr){
+ if(!synth||!voice(l))return;synth.cancel();
+ const say=(x,lang)=>{const v=voice(lang);if(!v||!/[\p{L}\p{N}]/u.test(x))return;const u=new SpeechSynthesisUtterance(x.replace(/_+/g,' ... ').replace(/−/g,l==='ne'?' घटाउ ':' minus ').replace(/×/g,l==='ne'?' गुणा ':' times ').replace(/÷/g,l==='ne'?' भाग ':' divided by '));u.voice=v;u.lang=v.lang;u.rate=.85;synth.speak(u)};
+ if(!fr?.length||!voice('fr'))return say(s,l);
+ const words=[...fr].sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+ s.split(new RegExp(`(?<![\\p{L}])(${words})(?![\\p{L}])`,'iu')).forEach((x,i)=>say(x,i%2?'fr':l))}
 function sayUI(){$('bSay').hidden=!voice(Z.qs?.[Z.k]?.lang||Z.lang);$('bSay2').hidden=!voice(Z.lang)}
 function soundUI(){for(const b of[$('bSound'),$('bSound2')]){b.innerHTML=ico.sound(save.sound);b.setAttribute('aria-pressed',save.sound)}}
 for(const b of[$('bSound'),$('bSound2')])b.onclick=()=>{save.sound=!save.sound;keep();soundUI();wake();sfx.tap()};
@@ -79,7 +85,7 @@ function explain(q,then){paused=true;Z.then=then;synth?.cancel();$('hq').textCon
 function comeBack(){const q=Z.qs[Z.k];if(q.again||Z.s==='exam'||q.sent)return;q.sent=1;Z.qs.push({...q,again:1,sent:0,opts:mix(q.opts)});
  if(mode==='run'){const x=G.end-250;for(let k=0;k<4;k++)G.stars.push({x:x-130+k*46,y:38});G.gates.push({x:x+90,open:0});G.end+=330}dots()}
 function questions(lv,n,lang){const res=[],seen=new Set();let list=lv.make?null:mix(lv.q);for(let g=0;res.length<n&&g<120;g++){const q=lv.make?lv.make():list[g%list.length];const id=JSON.stringify([q.q,q.a,q.pic&&q.pic.svg]);if(seen.has(id)&&g<100)continue;seen.add(id);
- res.push({lang,raw:q.raw,how:q.how||autoHow(q)||[lv.tip],hpic:q.hpic,ans:say2(q.a,lang,q.raw),text:say2(q.q,lang,q.raw),pic:q.pic,opts:mix([{s:say2(q.a,lang,q.raw),ok:1},...q.w.map(w=>({s:say2(w,lang,q.raw)}))])})}return res}
+ res.push({lang,fr:q.fr,raw:q.raw,how:q.how||autoHow(q)||[lv.tip],hpic:q.hpic,ans:say2(q.a,lang,q.raw),text:say2(q.q,lang,q.raw),pic:q.pic,opts:mix([{s:say2(q.a,lang,q.raw),ok:1},...q.w.map(w=>({s:say2(w,lang,q.raw)}))])})}return res}
 function ask(){const q=Z.qs[Z.k];if(Z.asked!==Z.k){Z.asked=Z.k;Z.miss=0}Z.lock=0;$('qt').textContent=q.text;$('qt').lang=q.lang;$('qpic').innerHTML=picture(q.pic);$('tiles').innerHTML='';dots();sayUI();$('ask').classList.add('on')}
 function dots(){$('dots').innerHTML=Z.qs.map((_,i)=>`<i class="${i<Z.k?(Z.res[i]?'r':'m'):i===Z.k?'n':''}${Z.qs[i].again?' a':''}"></i>`).join('')}
 /* returns true when the answer is right */
@@ -112,8 +118,8 @@ function result(){const ok=Z.score>0;$('wt').textContent=ok?t('yes'):t('almost')
  on($('winpic'),()=>{animal(save.who,130,235,2,{t:.5,happy:1,hat:save.hat});animal(Z.friend,285,235,1.700,{t:.5,happy:1,flip:1})});$('field').innerHTML='';$('cards').classList.remove('on');show('win')}
 $('bNext').onclick=()=>{if(!Z.score)return begin();if(Z.s==='exam'){mode='home';return cert()}mode='home';if(Z.s==='course')return go('weeks');if(Z.s==='mission'){go('missions');if(Z.i%3<2)open(Z.g,'mission',Z.i+1);return}const n=Z.i+1;if(n<GRADE_LEVELS[Z.g][Z.s].length){go('levels');open(Z.g,Z.s,n)}else go('subjects')};
 $('bAgain').onclick=begin;$('bStart').onclick=begin;$('bNo').onclick=()=>go(backTo());
-$('bGot').onclick=()=>{const f=Z.then;Z.then=null;synth?.cancel();resume();f?.()};$('bSay3').onclick=()=>{const q=Z.hq;speak([q.text,...q.how.map(h=>say2(h,q.lang)),`${t('answer')} ${q.ans}`].join('. '),q.lang)};
-$('bSay').onclick=()=>{const q=Z.qs[Z.k];if(q)speak(q.text,q.lang)};$('bSay2').onclick=()=>speak(`${$('iT').textContent}. ${$('iTip').textContent}`,Z.lang);
+$('bGot').onclick=()=>{const f=Z.then;Z.then=null;synth?.cancel();resume();f?.()};$('bSay3').onclick=()=>{const q=Z.hq;speak([q.text,...q.how.map(h=>say2(h,q.lang)),`${t('answer')} ${q.ans}`].join('. '),q.lang,q.fr)};
+$('bSay').onclick=()=>{const q=Z.qs[Z.k];if(q)speak(q.text,q.lang,q.fr)};$('bSay2').onclick=()=>speak(`${$('iT').textContent}. ${$('iTip').textContent}`,Z.lang);
 
 /* ---------- game 1: hopping run with question gates ---------- */
 const GR=1900,V1=720,V2=620,VB=1060,apex=v=>v*v/2/GR;
