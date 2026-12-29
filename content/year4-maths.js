@@ -3,7 +3,7 @@
 COURSE[4]={};
 {
 const {R,pick,shuf,S,I,hops,blocks,dots,groups,clock,poly,pie,rect,angle,tenths,chart,coins,P3,how} = KIT, {wk,n,c,fx,others,three,seqq,gap,times,divs,missx,lots,share,arr,look,cm,g,ml} = KIT.M;
-const f=x=>x.toLocaleString('en-GB'), up=x=>f(x), cap=s=>s[0].toUpperCase()+s.slice(1), P=['ones','tens','hundreds','thousands'], pad=x=>String(x).padStart(2,'0');
+const f=x=>x.toLocaleString('en-GB'), up=x=>f(x), cap=s=>s[0].toUpperCase()+s.slice(1), P=['ones','tens','hundreds','thousands','ten thousands','hundred thousands','millions'], pad=x=>String(x).padStart(2,'0');
 const tx=(x,y,s,z=16,col=I)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="middle" fill="${col}">${s}</text>`;
 /* ---- drawings ---- */
 const place=k=>{const d=String(k).padStart(4,'0');return S(208,92,['Th','H','T','O'].map((h,i)=>`<rect x="${4+i*50}" y="4" width="50" height="30" fill="${['#c7a6f0','#ffb27d','#8ed3ef','#f59ab4'][i]}" stroke="${I}" stroke-width="3"/><rect x="${4+i*50}" y="34" width="50" height="54" fill="#fff" stroke="${I}" stroke-width="3"/>`+tx(29+i*50,26,h,17)+tx(29+i*50,74,d[i],34)).join(''))};
@@ -17,7 +17,7 @@ const tri=k=>S(130,104,`<path d="${{Equilateral:'M65 8L118 96H12Z',Isosceles:'M6
 const quad=k=>S(140,96,`<path d="${{Parallelogram:'M40 14H130L100 84H10Z',Rhombus:'M70 6L118 48L70 90L22 48Z',Trapezium:'M46 14H98L128 84H12Z',Kite:'M70 4L104 34L70 92L36 34Z'}[k]}" fill="#43b35a" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>`);
 /* ---- worked steps ---- */
 const addS=(a,b)=>{const s=[];let k=0;for(let i=0;i<String(Math.max(a,b)).length;i++){const x=Math.floor(a/10**i)%10,y=Math.floor(b/10**i)%10,t=x+y+k;s.push(`${cap(P[i])}: ${x} + ${y}${k?' + 1':''} = ${t}.${t>9?` Write ${t%10} and carry 1.`:''}`);k=t>9?1:0}return[...s,`${f(a)} + ${f(b)} = ${f(a+b)}`]};
-const subS=(a,b)=>{const s=[];let k=0;for(let i=0;i<String(a).length;i++){const x=Math.floor(a/10**i)%10-k,y=Math.floor(b/10**i)%10;s.push(x<y?`${cap(P[i])}: ${x} is too small, so exchange. ${x+10} − ${y} = ${x+10-y}.`:`${cap(P[i])}: ${x} − ${y} = ${x-y}.`);k=x<y?1:0}return[...s,`${f(a)} − ${f(b)} = ${f(a-b)}`]};
+const subS=(a,b)=>{const s=[];let k=0;for(let i=0;i<String(a).length;i++){const x=Math.floor(a/10**i)%10-k,y=Math.floor(b/10**i)%10;s.push(x<0?`${cap(P[i])}: 0 has none to give, so exchange. 9 − ${y} = ${9-y}.`:x<y?`${cap(P[i])}: ${x} is too small, so exchange. ${x+10} − ${y} = ${x+10-y}.`:`${cap(P[i])}: ${x} − ${y} = ${x-y}.`);k=x<y?1:0}return[...s,`${f(a)} − ${f(b)} = ${f(a-b)}`]};
 const ad=(q,a,b,pic,u=f)=>n(q||`${f(a)} + ${f(b)} = ?`,a+b,[10,100,1000],addS(a,b),pic||null,u,col(a,b,'+',a+b)), sb=(q,a,b,pic,u=f)=>n(q||`${f(a)} − ${f(b)} = ?`,a-b,[10,100,a-b>1000?1000:20],subS(a,b),pic||null,u,col(a,b,'−',a-b));
 const adQ=(A,B)=>()=>ad('',R(...A),R(...B)), sbQ=(A,B)=>()=>sb('',R(...A),R(...B));
 const tale=(op,t,A,B,pic,u)=>()=>{const a=R(...A),b=R(...B);return(op==='+'?ad:sb)(KIT.fill(t,f(a),f(b)),a,b,pic,u)};
@@ -34,6 +34,8 @@ const line=()=>{const s=pick([2,5]),v=Array.from({length:4},()=>R(1,5)*s),t=['9 
 const lineD=()=>{const s=pick([2,5]);let v;do v=Array.from({length:4},()=>R(1,5)*s);while(v[3]===v[0]);const up=v[3]>v[0],d=Math.abs(v[3]-v[0]);return n(`How much ${up?'warmer':'colder'} was it at 3 pm than at 9 am?`,d,[s,1],[`9 am: ${v[0]} °C. 3 pm: ${v[3]} °C.`,`The difference is ${d} °C.`],graph(v,s),x=>x+' °C')};
 const barD=()=>{const s=pick([20,50,100]),v=shuf([1,2,3,4,5]).slice(0,3).map(x=>x*s),N=['dogs','cats','rabbits'],[i,j]=shuf([0,1,2]).sort((x,y)=>v[y]-v[x]).filter((_,k)=>k!==1),G=chart(v,s);return pick([()=>n(`How many more ${N[i]} than ${N[j]}?`,v[i]-v[j],[s,s/2],[`${cap(N[i])}: ${v[i]}. ${cap(N[j])}: ${v[j]}.`,`${v[i]} − ${v[j]} = ${v[i]-v[j]}`],G),()=>n('How many animals altogether?',v[0]+v[1]+v[2],[s,s/2],`${v.join(' + ')} = ${v[0]+v[1]+v[2]}`,G)])()};
 const pt=(x,y)=>`(${x}, ${y})`;
+/* Year 5 and above use the same drawings and steps */
+KIT.D={tx,col,area,grid,graph,hund,zero,tri,quad,addS,subS,round,line,lineD,barD};
 
 COURSE[4].maths=[
 /* ---- autumn term, first half ---- */
