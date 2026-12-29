@@ -1,4 +1,4 @@
-/* British edition: the national curriculum for England. This game covers Year 2 and Year 3. */
+/* British edition: the national curriculum for England. A new year needs a line in GRADES and a COURSE for each subject. */
 const EDITION = {key:'hop-school-uk-v1', open:2, oneLanguage:true, words:{pickGrade:'Which year?', grade:'Year'}};
 const SUBJECT = {
   english:  {n:'English',              col:'#23a9d8', friend:'duck',     world:1},
@@ -15,6 +15,7 @@ const SUBJECT = {
   re:       {n:'Religious education',  col:'#c08a2e', friend:'panda',    world:4}
 };
 const GRADES = {
+  //1:['maths','english','science','history','geography','computing','art','dt','music','pe','re'],
   2:['maths','english','science','history','geography','computing','art','dt','music','pe','re'],
   3:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re']};
 const GRADE_LEVELS = {};

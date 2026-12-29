@@ -195,6 +195,8 @@ const mean=()=>{const [s,a,x,y,h]=pick(MEAN),w=s.match(/enormous|ancient|silentl
 const look=(y,a,b)=>()=>COURSE[y].english[R(a,b)-1].make();
 const back=(y,t,a,b,pic,tip)=>({t,tip:tip||'You have seen all of these before. Take your time.',pic,make:look(y,a,b)});
 
+/* the makers above, for the other years */
+KIT.E={wk,c,rows,list,nm,names,spelling,cls,inSent,phrase,plural,past,ing,comp,contr,owns,ownsMany,joins,J2,J3,kinds,ends,caps,commas,aan,perfect,speech,prep,timeW,clause,pron,same,abc,HOM,hom2,hom3,fam,pre,suf,read,feel,mean,back};
 COURSE[2].english=[
 /* ---- autumn term ---- */
 wk('Words with -dge and -ge','Use -dge straight after a short vowel sound. Use -ge after other sounds.','dge ge j','ba[dge] e[dge] bri[dge] fu[dge] a[ge] hu[ge] chan[ge] villa[ge]','bridge-at-night',cls('noun'),cls('noun','verb')),
