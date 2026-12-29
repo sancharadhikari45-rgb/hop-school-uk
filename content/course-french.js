@@ -13,6 +13,7 @@ const wk=(t,tip,pic,words,facts)=>{
                  :{...how({q:`How do you say “${a[1]}” in French?`,a:up(a[0]),w:[up(x[0]),up(y[0])]},h),fr:[a[0]]}};
   const fact=()=>{const f=pick(F);return{...how({q:bare(f[0]),a:up(bare(f[1])),w:[up(bare(f[2])),up(bare(f[3]))]},[bare(f[4])]),fr:f.flatMap(marks)}};
   return{t,tip,pic,make:()=>R(0,2)?word():fact()}};
+KIT.frenchWeek=wk; // Year 4 and above use the same line format
 
 COURSE[3].french=[
 /* ---- autumn term ---- */

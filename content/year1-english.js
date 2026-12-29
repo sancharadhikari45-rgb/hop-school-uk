@@ -95,7 +95,7 @@ wk('Words ending in ve','English words do not end in v. We add an e.','ve v f','
 wk('Add s for more than one','One cat, two cats.','s z es','cat[s] dog[s] hat[s] cup[s] book[s] leg[s] bed[s] frog[s]','cat',plural,sent,picWord),
 wk('Add es','After x, s, sh and ch, add es.','es s z','fox[es] box[es] bus[es] dish[es] wish[es] kiss[es] lunch[es] bench[es]','fox',plural,end,orderW),
 wk('Words with ai and oi','ai and oi are used in the middle of words.','','r[ai]n/ay/a t[ai]l/ay/a tr[ai]n/ay/a w[ai]t/ay/ae p[ai]nt/ay/ae [oi]l/oy/oe c[oi]n/oy/oe s[oi]l/oy/oe','cloud-with-rain',rhyme,end,readS),
-wk('Words with ay and oy','ay and oy are used at the end of words.','','d[ay]/ai/ae pl[ay]/ai/ae s[ay]/ai/ae w[ay]/ai/ae st[ay]/ai/ae b[oy]/oi/oe t[oy]/oi/oe enj[oy]/oi/oe','teddy-bear',readS,sent,opp),
+wk('Words with ay and oy','ay and oy are used at the end of words.','','d[ay]/ai/ae pl[ay]/ai/ae s[ay]/ai/ae w[ay]/ai/ae st[ay]/ai/ae b[oy]/oi/oe t[oy]/oi/oye enj[oy]/oi/oe','teddy-bear',readS,sent,opp),
 wk('Magic e: a_e','The e at the end makes a say its name.','','c[ake]/aik/ayk m[ade]/aed/ayd g[ame]/aim/aym s[ame]/aim/aym t[ake]/aik/ayk s[afe]/aif/ayf n[ame]/aim/aym l[ake]/aik/ayk','shortcake',rhyme,readS,opp),
 wk('Magic e: i_e','The e at the end makes i say its name.','','f[ive]/yve/iev r[ide]/yde/ied l[ike]/yke/iek t[ime]/iym/iem s[ide]/yde/ied k[ite]/yte/iet b[ike]/yke/iek sm[ile]/yle/iel','kite',tale,end,picWord),
 wk('Tricky words 1','You cannot sound these out. Learn them by heart.','','th[e]/u/er s[aid]/ede/ayd w[as]/oz/uz [are]/ar/arr th[ey]/ay/ai y[ou]/oo/u m[y]/ie/igh w[e]/ie/ey','open-book',and,tale,readS),
