@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hop School UK</title>
+<meta name="claude:search" content="A learning game for Year 2 and Year 3 that follows the national curriculum for England. Maths and English are each laid out as a 39-week school year with a new lesson each day, and the other subjects have levels to pass. Children answer questions in a hopping run, balloon popping, a river crossing and matching pairs, and see how to work out any question they miss. It also has story missions, dress-up animals, a race against friends with a code, and a limit of one hour a day.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="Game picture"></canvas>
+
+<section id="home" class="screen">
+  <h1 data-u="title"></h1>
+  <div class="row"><button class="big" id="bPlay" data-u="play"></button><button class="mid" id="bRace" data-u="race"></button><button class="mid" id="bMis" data-u="missions"></button><button class="mid" id="bDress" data-u="dress"></button><button class="mid" id="bLang"></button><button class="round" id="bSound" aria-label="Sound"></button><span class="count" id="left"></span></div>
+</section>
+
+<section id="grades" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2 data-u="pickGrade"></h2></header><div class="grid" id="gGrid"></div></section>
+<section id="subjects" class="screen sheet"><header><button class="round" data-go="grades" aria-label="Back"></button><h2 id="sTitle"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><p id="sNote" class="note"></p><div class="grid" id="sGrid"></div></section>
+<section id="weeks" class="screen sheet"><header><button class="round" data-go="subjects" aria-label="Back"></button><h2 id="kTitle"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><p id="kNote" class="note"></p><div class="row"><button class="big" id="bLesson">Start the lesson</button><button class="mid" id="bMore" data-u="more"></button></div><div id="kList"></div></section>
+<section id="missions" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2 data-u="missions"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><div class="row tabs" id="mYear"></div><div class="grid" id="mGrid"></div></section>
+<section id="race" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2 data-u="race"></h2></header><div id="rBox"></div></section>
+<section id="levels" class="screen sheet"><header><button class="round" data-go="subjects" aria-label="Back"></button><h2 id="lTitle"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><div class="grid" id="lGrid"></div></section>
+
+<section id="dress" class="screen sheet">
+  <header><button class="round" data-go="home" aria-label="Back"></button><h2 data-u="dress"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header>
+  <div class="cols"><div id="mirror"><canvas id="mir" width="600" height="600"></canvas></div>
+  <div class="grid" style="align-content:start"><div class="pick" id="who"></div><p id="say" role="status"></p><div class="pick" id="hats"></div></div></div>
+</section>
+
+<section id="hud" class="screen"><span class="count"><i data-i="star"></i><b id="got">0</b></span><span class="sp"></span><button class="round" id="bPause" aria-label="Pause"></button></section>
+<div id="field"></div>
+<div id="ask"><div class="top"><span id="qpic"></span><p id="qt" aria-live="polite"></p><button class="round" id="bSay" aria-label="Read aloud"></button></div><div id="tiles"></div><div id="dots"></div></div>
+<div id="cards"></div>
+<div id="toast" role="status"></div>
+
+<section id="intro" class="screen pop"><div class="box"><h2 id="iT"></h2><span id="iPic"></span><p id="iTip"></p><p id="iHow"></p><div class="row"><button class="big" id="bStart" data-u="start"></button><button class="round" id="bSay2" aria-label="Read aloud"></button><button class="mid" id="bNo" data-u="back"></button></div></div></section>
+<section id="how" class="screen pop"><div class="box"><h2 data-u="how"></h2><p id="hq"></p><span id="hp"></span><ol id="hs"></ol><p class="ans"><span data-u="answer"></span> <b id="ha"></b></p><div class="row"><button class="big" id="bGot" data-u="gotit"></button><button class="round" id="bSay3" aria-label="Read aloud"></button></div></div></section>
+<section id="timeup" class="screen pop"><div class="box"><canvas id="upPic" width="400" height="260"></canvas><h2 data-u="upT"></h2><p data-u="upP"></p></div></section>
+<section id="pause" class="screen pop"><div class="box"><h2 data-u="rest"></h2><button class="big" id="bGo" data-u="keep"></button><div class="row"><button class="mid" id="bQuit" data-u="stop"></button><button class="round" id="bSound2" aria-label="Sound"></button></div></div></section>
+<section id="win" class="screen pop"><div class="box"><canvas id="winpic" width="400" height="260"></canvas><h2 id="wt"></h2><span class="hs" id="wh"></span><p id="wp"></p><div class="row"><button class="big" id="bNext"></button><button class="mid" id="bAgain" data-u="again"></button></div></div></section>
+<section id="cert" class="screen pop"><div class="box paper"><canvas id="cpic" width="560" height="260"></canvas><h2 id="cT"></h2><p id="cP"></p><input id="cName" maxlength="24" autocomplete="off"><p id="cD"></p><button class="big" data-go="subjects" id="bCert" data-u="done"></button></div></section>
+
+<script src="content/pics.js"></script>
+<script src="content/grades.js"></script>
+<script src="content/helpers.js"></script>
+<script src="content/year2-maths.js"></script>
+<script src="content/year2-words.js"></script>
+<script src="content/year3.js"></script>
+<script src="content/course-maths.js"></script>
+<script src="content/course-english.js"></script>
+<script src="content/missions.js"></script>
+<script src="art.js"></script>
+<script src="net.js"></script>
+<script src="game.js"></script>
+<script src="race.js"></script>
+</body>
+</html>

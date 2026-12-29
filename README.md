@@ -1,0 +1,9 @@
+# Hop School UK
+
+A learning game for Year 2 and Year 3. It is plain HTML, CSS and JavaScript, so any static host can serve it. Open `index.html` to play.
+
+- `content/` holds the questions. `course-*.js` files are the 39-week school years.
+- `net.js` is the only file that connects players live. On a plain host it stays off, and races use score codes instead.
+- `DAILY_MINUTES`, `NEW_A_DAY` and `NEW_A_WEEK` at the top of `game.js` set the time limit and the pace.
+
+Pictures: Microsoft Fluent Emoji (flat), MIT License, Copyright (c) Microsoft Corporation.
