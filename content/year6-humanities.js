@@ -730,7 +730,7 @@ Greta Thunberg = began a school strike for climate at 15`,`
 What date has the UK set for net zero?|2050|2025|2500|It means big changes in heat, cars and power.
 Which soaks up a lot of carbon in the UK?|Peat bogs|Car parks|Beaches|They store more than all our forests.
 Which one is a big cut for one family?|Fewer flights|Turning off one LED|Using a straw|Look for the big wins.
-Why does the Maldives worry?|Its islands are only about 1.5 m above the sea|It has no sun|It is too high|It is building higher islands.
+Why are people in the Maldives worried?|The islands are only about 1.5 m above the sea|It has no sun|It is too high|It is building higher islands.
 Does what one person does matter?|Yes, and so do leaders and firms|No|Only on Mondays|Many small steps push big ones.`),
 g('Coping with earthquakes','Same shake, different damage.','warning',`
 helps people survive|strong buildings, drills, trained rescue teams, early warning|Rich places can often do more.
