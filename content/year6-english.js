@@ -185,6 +185,8 @@ Which one is Standard English?|I don’t want anything.|I don’t want nothing.|
 What do good listeners do?|Ask a question about it|Plan their lunch|Look away|Then you both learn.`);
 const mixG=()=>[passive,subj,semi,syn,kinds6,clause6,subobj,tense,modal,rel,paren][KIT.R(0,10)](), mixR=()=>[read6,craft,news,lit][KIT.R(0,3)]();
 
+KIT.E6={passive,subobj,subj,semi,syn,kinds6,clause6,read6,craft,news,speak,poems};
+
 COURSE[6].english=[
 /* ---- autumn term ---- */
 wk('Word families and word classes','Know what job each word does.','','compan[ion]/yon/ian mount[ainous]/anious/enous vill[ainous]/anus/anious indu[strial]/striel/stryal hist[orical]/oricle/erical mag[ician]/ition/ishan elect[rician]/rition/rishan poli[tician]/tition/tishan','magnifying-glass-tilted-left',kinds6,kinds6,read6),
