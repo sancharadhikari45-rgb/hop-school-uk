@@ -1,24 +1,8 @@
 /* SCIENCE, A WHOLE SCHOOL YEAR. 39 weeks for Year 2 and 39 for Year 3, five lessons in every week.
-   wk(title, tip, picture, SORT, WORDS, FACTS, practice level)
-   SORT  one group a line:  is living | a worm, a daisy | why        asks "Which one is living?" and takes wrong answers from the other groups
-   WORDS one word a line:   habitat = the place where something lives
-   FACTS one question a line:  question | right | wrong | wrong | how to work it out
+   The line formats (groups, words, facts) are explained in helpers.js.
    Never move a week: saved progress uses its number. */
 {
-const {R,pick,shuf,how} = KIT;
-const rows=s=>s.trim().split('\n').map(l=>l.split('|').map(x=>x.trim()));
-const up=s=>s[0].toUpperCase()+s.slice(1);
-const c=(q,a,w,h)=>how({q,a:up(a),w:w.map(up)},[].concat(h));
-const wk=(t,tip,pic,sort,words,facts,level,y)=>{
-  const G=sort?rows(sort).map(([k,l,h])=>({k,l:l.split(',').map(x=>x.trim()),h})):null, W=words?words.trim().split('\n').map(l=>l.split('=').map(x=>x.trim())):null, F=facts?rows(facts):null, m=[];
-  if(G)m.push(...Array(2).fill(()=>{const g=pick(G),a=pick(g.l),o=shuf([...new Set(G.filter(x=>x!==g).flatMap(x=>x.l))].filter(x=>!g.l.includes(x))).slice(0,2);return c(`Which one ${g.k}?`,a,o,[g.h,`So the answer is ${a}.`])}));
-  if(W)m.push(()=>{const [a,x,y]=shuf(W);return R(0,1)?c(`What does ${a[0]} mean?`,a[1],[x[1],y[1]],`${up(a[0])} means ${a[1]}.`):c(`Which word means ${a[1]}?`,a[0],[x[0],y[0]],`${up(a[0])} means ${a[1]}.`)});
-  if(F)m.push(...Array(2).fill(()=>{const [q,a,x,y,h]=pick(F);return c(q,a,[x,y],h)}));
-  /* practice questions join in only when they have their own explanation */
-  const old=level?GRADE_LEVELS[y].science.find(l=>l.t===level).q.filter(q=>q.how):[];if(old.length)m.push(()=>pick(old));
-  return{t,tip,pic,make:()=>pick(m)()}};
-const w2=(...a)=>wk(...a.concat(Array(7-a.length).fill(null)),2), w3=(...a)=>wk(...a.concat(Array(7-a.length).fill(null)),3);
-const back=(y,t,a,b,pic,tip)=>({t,tip:tip||'You have seen all of these before. Take your time.',pic,make:()=>COURSE[y].science[R(a,b)-1].make()});
+const {wk:w2,back:b2}=KIT.weeks('science',2), {wk:w3,back:b3}=KIT.weeks('science',3);
 
 COURSE[2].science=[
 /* ---- autumn term ---- */
@@ -149,7 +133,7 @@ omnivore = an animal that eats plants and animals`,`
 What sort of teeth does a lion need?|Sharp ones|Flat ones|No teeth|Sharp teeth cut meat.
 What sort of teeth does a cow need?|Flat ones for grinding|Long sharp ones|None|Flat teeth crush grass.
 What are most people?|Omnivores|Carnivores|Minibeasts|Many people eat plants and meat. Some choose only plants.`,'Food chains'),
-back(2,'Autumn look back',1,13,'fallen-leaf'),
+b2('Autumn look back',1,13,'fallen-leaf'),
 /* ---- spring term ---- */
 w2('What is it made from?','An object is a thing. A material is what it is made from.','teapot',`
 is made from wood|a cricket bat, a pencil, a garden fence|Wood comes from trees.
@@ -261,7 +245,7 @@ froglet = a tiny frog with a tail`,`
 What comes after the caterpillar?|Chrysalis|Egg|Frog|Egg, caterpillar, chrysalis, butterfly.
 What grows first on a tadpole?|Back legs|Wings|Fur|The front legs grow later, and then the tail shrinks.
 What comes first?|Egg|Chick|Hen on her nest with chicks|Egg, chick, hen.`),
-back(2,'Spring look back',15,25,'tulip'),
+b2('Spring look back',15,25,'tulip'),
 /* ---- summer term ---- */
 w2('What animals need','Every animal needs water, food and air.','glass-of-milk',`
 is something we need to stay alive|water, food, air|Without it an animal cannot live.
@@ -385,7 +369,7 @@ Who makes TV programmes about animals and nature?|David Attenborough|Samuel Pepy
 Who can be a scientist?|Anyone who asks questions and tests ideas|Only old people|Only people in white coats|You are one too.
 Who was the first British astronaut in space?|Helen Sharman|Mary Anning|Amy Johnson|She went to space in 1991.
 What did Louis Pasteur find out?|Germs can make food go bad|The Moon is cheese|Fish can fly|Heating milk to kill germs is called pasteurising.`),
-back(2,'The whole year look back',1,38,'trophy','This is everything you learned in Year 2. Well done for getting here!')
+b2('The whole year look back',1,38,'trophy','This is everything you learned in Year 2. Well done for getting here!')
 ];
 
 COURSE[3].science=[
@@ -536,7 +520,7 @@ How do worms help soil?|They mix it and let air in|They eat the rocks|They make 
 Which soil drains the fastest?|Sandy soil|Clay soil|Soil with ice in it|Sand has big gaps between its grains.
 You shake soil and water in a jar and wait. What do you see?|Layers|Bubbles for ever|Nothing|The heavy bits sink first.
 Why do plants need soil?|For water, nutrients and to hold on|For colour|For noise|Roots take in what the plant needs.`),
-back(3,'Autumn look back',1,13,'fallen-leaf'),
+b3('Autumn look back',1,13,'fallen-leaf'),
 /* ---- spring term ---- */
 w3('Sources of light','A light source makes its own light.','candle',`
 is a source of light|the Sun, a candle flame, a torch that is on, lightning, a firefly|It makes its own light.
@@ -646,7 +630,7 @@ Can a magnet work through paper?|Yes|No|Only red paper|Its force goes through th
 Can you push a door without touching it or anything else?|No|Yes|Only if it is open|A push from your hand is a contact force.
 What makes an apple fall from a tree?|Gravity|Friction|A magnet|The Earth pulls it down.
 You move a paper clip with a magnet under the table. What is this?|A force at a distance|Friction|A trick with glue|The magnet never touches the clip.`,'Magnets'),
-back(3,'Spring look back',15,25,'tulip'),
+b3('Spring look back',15,25,'tulip'),
 /* ---- summer term ---- */
 w3('Magnets attract','Attract means pull together.','magnet',`
 is attracted to a magnet|an iron nail, a steel paper clip, a fridge door, a steel pin|It has iron or steel in it.
@@ -772,6 +756,6 @@ What comes just after the seed starts to grow?|A seedling|A fruit|A flower|First
 What must happen before a fruit can grow?|The flower is pollinated|The roots fall off|The leaves turn red|Pollen must reach the flower first.
 What does a pea pod hold?|Seeds|Pollen|Roots|A pod is the fruit of the pea plant.
 Why is it called a cycle?|It goes round again and again|It has wheels|It happens once|New seeds grow into new plants.`,'Life cycle of a plant'),
-back(3,'The whole year look back',1,38,'trophy','This is everything you learned in Year 3. Well done for getting here!')
+b3('The whole year look back',1,38,'trophy','This is everything you learned in Year 3. Well done for getting here!')
 ];
 }

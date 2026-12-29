@@ -36,3 +36,26 @@ const mulHow = (a,b) => [[`${a} × ${b} means ${b} lots of ${a}. Count in ${a}s.
 const divHow = (t,g,n) => [[`Ask: ${g} times what makes ${t}?`,`सोच: ${g} लाई कतिले गुणन गर्दा ${t} हुन्छ?`],[`${g} × ${n} = ${t}, so ${t} ÷ ${g} = ${n}.`,`${g} × ${n} = ${t}, त्यसैले ${t} ÷ ${g} = ${n}।`]];
 return {T,bank,pairs,textPairs,R,pick,shuf,num,how,ND,S,I,blocks,dots,groups,clock,shape,pie,ruler,graph,column,hops,addHow,subHow,mulHow,divHow};
 })();
+
+/* COURSE WEEKS FROM PLAIN LINES, used by the science and history courses
+   wk(title, tip, picture, SORT, WORDS, FACTS, practice level)  any of the three lists can be null
+   SORT  one group a line:  is living | a worm, a daisy | why        asks "Which one is living?" and takes wrong answers from the other groups
+   WORDS one word a line:   habitat = the place where something lives
+   FACTS one question a line:  question | right | wrong | wrong | how to work it out */
+KIT.weeks=(subject,year)=>{
+const {R,pick,shuf,how} = KIT;
+const rows=s=>s.trim().split('\n').map(l=>l.split('|').map(x=>x.trim()));
+const up=s=>s[0].toUpperCase()+s.slice(1);
+const c=(q,a,w,h)=>how({q,a:up(a),w:w.map(up)},[].concat(h));
+const wk=(t,tip,pic,sort,words,facts,level)=>{
+  const G=sort?rows(sort).map(([k,l,h])=>({k,l:l.split(',').map(x=>x.trim()),h})):null, W=words?words.trim().split('\n').map(l=>l.split('=').map(x=>x.trim())):null, F=facts?rows(facts):null, m=[];
+  if(G)m.push(...Array(2).fill(()=>{const g=pick(G),a=pick(g.l),o=shuf([...new Set(G.filter(x=>x!==g).flatMap(x=>x.l))].filter(x=>!g.l.includes(x))).slice(0,2);return c(`Which one ${g.k}?`,a,o,[g.h,`So the answer is ${a}.`])}));
+  if(W)m.push(()=>{const [a,x,y]=shuf(W);return R(0,1)?c(`What does ${a[0]} mean?`,a[1],[x[1],y[1]],`${up(a[0])} means ${a[1]}.`):c(`Which word means ${a[1]}?`,a[0],[x[0],y[0]],`${up(a[0])} means ${a[1]}.`)});
+  if(F)m.push(...Array(2).fill(()=>{const [q,a,x,y,h]=pick(F);return c(q,a,[x,y],h)}));
+  /* practice questions join in only when they have their own explanation */
+  const old=level?GRADE_LEVELS[year][subject].find(l=>l.t===level).q.filter(q=>q.how):[];if(old.length)m.push(()=>pick(old));
+  const make=()=>pick(m)();
+  /* in a later week, a question such as What did she open? also names its topic */
+  return{t,tip,pic,make,again:()=>{const q=make();return/\b(he|she|her|his|him|they|them|their|it|its|this|the (fire|wall|furniture|plotters|ship|tomb|blocks|body|twins|test|stones|crew|bus boycott))\b/i.test(q.q)&&!/^(Which (one|word)|What does)/.test(q.q)?{...q,q:`${t.split(':')[0]}: ${q.q}`}:q}}};
+const back=(t,a,b,pic,tip)=>({t,tip:tip||'You have seen all of these before. Take your time.',pic,make:()=>{const l=COURSE[year][subject][R(a,b)-1];return(l.again||l.make)()}});
+return{wk,back}};

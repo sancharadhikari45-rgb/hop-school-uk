@@ -24,7 +24,9 @@ const KEY=ED.key;
 let save={course:{},mis:{},year:0,stars:0,best:{},exam:{},owned:['none'],hat:'none',who:'bunny',sound:true,lang:'en',name:''};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')save={...save,...s}}catch(e){}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
-const nLessons=(g,s)=>COURSE[g][s].length*5, courseN=(g,s)=>(save.course[`${g}.${s}`]||{n:0}).n;
+/* lessons in a week of a course: 5, or 1 for the smaller subjects */
+const perWeek=(g,s)=>COURSE[g][s].days||5;
+const nLessons=(g,s)=>COURSE[g][s].length*perWeek(g,s), courseN=(g,s)=>(save.course[`${g}.${s}`]||{n:0}).n;
 const best=(g,s,i)=>save.best[`${g}.${s}.${i}`]||0, doneN=(g,s)=>GRADE_LEVELS[g][s].filter((_,i)=>best(g,s,i)).length, subDone=(g,s)=>doneN(g,s)===GRADE_LEVELS[g][s].length;
 
 /* ---------- two languages ---------- */
@@ -88,9 +90,9 @@ const hud=()=>$('got').textContent=Z.got;
 const BACK={exam:'subjects',mission:'missions',course:'weeks'}, backTo=()=>BACK[Z.s]||'levels';
 const examSize=g=>GRADES[g].length*(g===2?2:1);
 const DAYS=['Learn it','Practise it','Practise more','Look back','Week quiz'];
-/* one lesson of a course: i counts lessons from 0, five in every week */
-function lesson(g,s,i){const w=Math.floor(i/5),d=i%5,W=COURSE[g][s],l=W[w],old=()=>W[R(Math.max(0,w-(d===3?5:12)),Math.max(0,w-1))].make(),share=[0,0,.1,.5,.3][d];
- return{t:`${l.t}: ${DAYS[d].toLowerCase()}`,tip:l.tip,pic:l.pic||'light-bulb',game:d===4?'run':['pop','river','run'][(w+d)%3],make:()=>w&&Math.random()<share?old():l.make()}}
+/* one lesson of a course: i counts lessons from 0. A one-lesson week mixes in a few older questions */
+function lesson(g,s,i){const n=perWeek(g,s),w=Math.floor(i/n),d=i%n,W=COURSE[g][s],l=W[w],old=()=>{const o=W[R(Math.max(0,w-(d===3?5:12)),Math.max(0,w-1))];return(o.again||o.make)()},share=n===1?.2:[0,0,.1,.5,.3][d];
+ return{t:n===1?l.t:`${l.t}: ${DAYS[d].toLowerCase()}`,tip:l.tip,pic:l.pic||'light-bulb',game:d===4?'run':['pop','river','run'][(w+d)%3],make:()=>w&&Math.random()<share?old():l.make()}}
 function missionPart(g,i){const m=MISSIONS[Math.floor(i/3)],p=m.parts[i%3],subs=p[1].filter(s=>GRADE_LEVELS[g][s]);return{t:`${m.t}: part ${i%3+1}`,tip:p[2],pic:null,game:p[0],subs}}
 function open(g,s,i){const own=!BACK[s];Z={qs:[],g,s,i,sub:s==='course'?curS:s,lv:s==='exam'?{game:'run',t:`Year ${g} test`,tip:`${examSize(g)} questions from all your subjects`,pic:'closed-book'}:s==='course'?lesson(g,curS,i):s==='mission'?missionPart(g,i):GRADE_LEVELS[g][s][i],lang:langOf(s),world:s==='exam'?5:(i+(own?SUBJECT[s].world:0))%6,friend:s==='exam'?'unicorn':s==='mission'?MISSIONS[Math.floor(i/3)].friend:SUBJECT[own?s:curS].friend};
  $('iT').textContent=say2(Z.lv.t,Z.lang);$('iTip').textContent=say2(Z.lv.tip,Z.lang);$('iPic').innerHTML=picture(Z.lv.pic);$('iHow').textContent=t({run:'run',pop:'popg',river:'river',pairs:'pairs'}[Z.lv.game]);sayUI();show('intro')}
@@ -105,7 +107,7 @@ function finish(){if(Z.ended)return;Z.ended=1;synth?.cancel();$('ask').classList
  if(Z.score)for(let i=0;i<60;i++)parts.push({x:VW*Math.random(),y:VH+Math.random()*80,vx:(Math.random()-.5)*80,vy:-60-Math.random()*120,l:2.5,c:['#ff4f7f','#ffd23f','#23b5a8','#a07ff0','#fff'][i%5],r:4+Math.random()*5,scr:1});
  const z=Z;setTimeout(()=>{if(z===Z&&mode!=='home')result()},1300)}
 function result(){const ok=Z.score>0;$('wt').textContent=ok?t('yes'):t('almost');$('wh').innerHTML=three(Z.score);$('wp').textContent=mode==='pairs'?t('pairsRes'):`${say2(Z.right)} / ${say2(qCount())} ${t('right')}${ok?'':'. '+t('tryb')}`;
- if(ok&&Z.s==='mission'&&Z.i%3===2)$('wp').textContent=`Mission complete! ${Z.prize?`${MISSIONS[Math.floor(Z.i/3)].prize} can now play as your hero.`:''}`;if(ok&&Z.s==='course'&&Z.i%5===4)$('wp').textContent+=`. Week ${Math.floor(Z.i/5)+1} is finished!`;
+ if(ok&&Z.s==='mission'&&Z.i%3===2)$('wp').textContent=`Mission complete! ${Z.prize?`${MISSIONS[Math.floor(Z.i/3)].prize} can now play as your hero.`:''}`;if(ok&&Z.s==='course'&&(Z.i+1)%perWeek(Z.g,Z.sub)===0)$('wp').textContent+=`. Week ${(Z.i+1)/perWeek(Z.g,Z.sub)} is finished!`;
  $('bNext').textContent=ok?t(Z.s==='exam'||Z.s==='course'||(Z.s==='mission'&&Z.i%3===2)?'done':'next'):t('again');$('bAgain').hidden=!ok;
  on($('winpic'),()=>{animal(save.who,130,235,2,{t:.5,happy:1,hat:save.hat});animal(Z.friend,285,235,1.700,{t:.5,happy:1,flip:1})});$('field').innerHTML='';$('cards').classList.remove('on');show('win')}
 $('bNext').onclick=()=>{if(!Z.score)return begin();if(Z.s==='exam'){mode='home';return cert()}mode='home';if(Z.s==='course')return go('weeks');if(Z.s==='mission'){go('missions');if(Z.i%3<2)open(Z.g,'mission',Z.i+1);return}const n=Z.i+1;if(n<GRADE_LEVELS[Z.g][Z.s].length){go('levels');open(Z.g,Z.s,n)}else go('subjects')};
@@ -223,11 +225,11 @@ const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMont
 const monday=s=>{const[y,m,d]=s.split('-').map(Number),x=new Date(y,m-1,d,12);x.setDate(x.getDate()-(x.getDay()+6)%7);return x.getTime()};
 const courseOf=(g,s)=>save.course[`${g}.${s}`]??={n:0,st:{},log:[]};
 /* may a new lesson start today? log holds the dates of the newest lessons */
-function canLearn(c){const d=today(),log=c.log;if(log.filter(x=>x>=d).length>=NEW_A_DAY)return'Today’s lesson is done. The next one opens tomorrow.';if(log.filter(x=>monday(x)>=monday(d)).length>=NEW_A_WEEK)return'You finished all five lessons this week. The next one opens on Monday.';return''}
+function canLearn(c,n){const week=log=>log.filter(x=>monday(x)>=monday(today())).length;if(n===1)return week(c.log)?'This week’s lesson is done. The next one opens on Monday.':'';const d=today(),log=c.log;if(log.filter(x=>x>=d).length>=NEW_A_DAY)return'Today’s lesson is done. The next one opens tomorrow.';if(week(log)>=NEW_A_WEEK)return'You finished all five lessons this week. The next one opens on Monday.';return''}
 function lessonDone(){const c=courseOf(Z.g,Z.sub);c.st[Z.i]=Math.max(c.st[Z.i]||0,Z.score);if(Z.i===c.n){c.n++;c.log=[...c.log,today()].slice(-10);const old=c.log[c.log.length-2];if(old&&old>today())c.log[c.log.length-1]=old}}
-function weeksUI(){const c=courseOf(curG,curS),W=COURSE[curG][curS],now=Math.min(W.length-1,Math.floor(c.n/5)),why=c.n>=W.length*5?'You finished the whole year!':canLearn(c);$('kTitle').textContent=`${say2(SUBJECT[curS].n)}, Year ${curG}`;
- $('kNote').textContent=why?`${why} You can play old lessons, practice games and missions${timeLeft()<DAILY_MINUTES*60?' until your hour is up':''}.`:`Next: week ${now+1}, lesson ${c.n%5+1}.`;$('bLesson').hidden=!!why;
- $('kList').innerHTML=TERMS.map(([n,a,b])=>`<h3>${n}<small>Weeks ${a} to ${b}</small></h3>`+W.slice(a-1,b).map((l,j)=>{const w=a-1+j;return`<div class="week ${w===now?'now':w>now?'later':''}"><b>${w+1}</b><span>${esc(l.t)}</span><div>${DAYS.map((d,k)=>{const i=w*5+k,st=c.st[i];return`<button data-i="${i}" aria-label="Week ${w+1}, lesson ${k+1}: ${d}${st?`, ${st} stars`:i>c.n?', not open yet':''}" ${i>c.n||(i===c.n&&why)?'aria-disabled="true"':''} class="${st?'ok':i===c.n?'next':''}">${st?ico.star:k+1}</button>`}).join('')}</div></div>`}).join('')).join('');
+function weeksUI(){const c=courseOf(curG,curS),W=COURSE[curG][curS],per=perWeek(curG,curS),now=Math.min(W.length-1,Math.floor(c.n/per)),why=c.n>=W.length*per?'You finished the whole year!':canLearn(c,per);$('kTitle').textContent=`${say2(SUBJECT[curS].n)}, Year ${curG}`;
+ $('kNote').textContent=why?`${why} You can play old lessons, practice games and missions${timeLeft()<DAILY_MINUTES*60?' until your hour is up':''}.`:per===1?`Next: week ${now+1}. There is one lesson a week.`:`Next: week ${now+1}, lesson ${c.n%5+1}.`;$('bLesson').hidden=!!why;
+ $('kList').innerHTML=TERMS.map(([n,a,b])=>`<h3>${n}<small>Weeks ${a} to ${b}</small></h3>`+W.slice(a-1,b).map((l,j)=>{const w=a-1+j;return`<div class="week ${per===1?'one ':''}${w===now?'now':w>now?'later':''}"><b>${w+1}</b><span>${esc(l.t)}</span><div>${DAYS.slice(0,per).map((d,k)=>{const i=w*per+k,st=c.st[i];return`<button data-i="${i}" aria-label="Week ${w+1}, lesson ${k+1}: ${d}${st?`, ${st} stars`:i>c.n?', not open yet':''}" ${i>c.n||(i===c.n&&why)?'aria-disabled="true"':''} class="${st?'ok':i===c.n?'next':''}">${st?ico.star:k+1}</button>`}).join('')}</div></div>`}).join('')).join('');
  $('kList').onclick=e=>{const b=e.target.closest('button');if(!b)return;wake();if(b.getAttribute('aria-disabled')){toast(+b.dataset.i===c.n?why:'Finish the lessons before this one first.');return sfx.oops()}sfx.tap();open(curG,'course',+b.dataset.i)};
  $('bLesson').onclick=()=>{wake();open(curG,'course',c.n)};setTimeout(()=>shown==='weeks'&&now>2&&$('kList').querySelector('.now')?.scrollIntoView({block:'center'}),30)}
 /* ---------- missions ---------- */
