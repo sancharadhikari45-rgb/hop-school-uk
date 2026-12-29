@@ -44,5 +44,7 @@ const maths=[
  {t:'Story problems',game:'run',tip:'Altogether means add. Left means take away. Each means share or times.',pic:'closed-book',make:()=>pick([()=>{const a=R(12,45),b=R(11,40);return plus(`Mia has ${a} shells. Tom has ${b} shells. How many altogether?`,a,b,[1,2,10],'spiral-shell')},()=>{const a=R(31,80),b=R(12,28);return minus(`${a} people are on a bus. ${b} get off. How many are left?`,a,b,[1,2,10],'bus')},()=>{const a=pick([2,5,10]),b=R(2,9);return how(num(`${b} boxes have ${a} pencils each. How many pencils?`,a*b,[a,1],'pencil'),mulHow(a,b),b<=8?dots(b,a):null)},()=>{const g=pick([2,5]),n=R(2,6);return how(num(`${g*n} children sit at ${g} tables, the same at each. How many at each table?`,n,[1,2],'school'),divHow(g*n,g,n),groups(g,n))},()=>{const a=R(10,20),b=R(3,9),c=R(2,6);return how(num(`Sam has ${a} marbles. He finds ${b}, then loses ${c}. How many now?`,a+b-c,[1,2]),[`Finds means add: ${a} + ${b} = ${a+b}`,`Loses means take away: ${a+b} − ${c} = ${a+b-c}`])}])()}
 ];
 GRADE_LEVELS[2]={maths};
-Object.assign(KIT, {word,plus,minus,coins,set,thermo,tally,picto,turn,poly,bead,tm,solids:D});
+/* put the numbers into a story. In A rope is A cm, only the last A is a number. */
+const fill=(t,a,b)=>{const i=[...t.matchAll(/\bA(?=p?\b)/g)].pop().index;t=t.slice(0,i)+a+t.slice(i+1);const j=[...t.matchAll(/\bB(?=p?\b)/g)].pop().index;return t.slice(0,j)+b+t.slice(j+1)};
+Object.assign(KIT, {fill,word,plus,minus,coins,set,thermo,tally,picto,turn,poly,bead,tm,solids:D});
 }

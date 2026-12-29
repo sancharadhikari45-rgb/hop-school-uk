@@ -16,8 +16,8 @@ const order=(lo,hi)=>()=>{const l=three(lo,hi),up=R(0,1),o=up?l:[...l].reverse()
 const most=(lo,hi)=>()=>{const l=three(lo,hi),g=R(0,1);return c(`Which number is the ${g?'greatest':'smallest'}?`,g?l[2]:l[0],g?l.slice(0,2):l.slice(1),`From smallest to biggest: ${l.join(', ')}.`)};
 const seqq=(ds,max,back)=>()=>{const d=pick(ds),k=R(0,max),dn=back&&R(0,2)===0,a=dn?d*(k+3):d*k,s=dn?-d:d;return n(`What comes next? ${a}, ${a+s}, ${a+2*s}, ...`,a+3*s,[1,2,d],[`Each jump is ${d} ${dn?'less':'more'}.`,`${a+2*s} ${dn?'−':'+'} ${d} = ${a+3*s}`],null,undefined,hops(a,s,3))};
 const gap=(ds,max)=>()=>{const d=pick(ds),a=d*R(0,max);return n(`Which number is missing? ${a}, ${a+d}, ___, ${a+3*d}`,a+2*d,[1,2,d],[`The jumps are ${d}.`,`${a+d} + ${d} = ${a+2*d}`],null,undefined,hops(a,d,3))};
-const add=(a,b,p)=>{const [x,y]=[a(),b()];return p?plus(p[0].replace('A',x).replace('B',y),x,y,[1,2,10],p[1]||null):plus(`${x} + ${y} = ?`,x,y,x+y>99?[1,10,100]:[1,2,10])};
-const sub=(a,b,p)=>{const [x,y]=[a(),b()];return p?minus(p[0].replace('A',x).replace('B',y),x,y,[1,2,10],p[1]||null):minus(`${x} − ${y} = ?`,x,y,x>120?[1,10,100].filter(s=>s<x-y||s===1):[1,2,10])};
+const add=(a,b,p)=>{const [x,y]=[a(),b()];return p?plus(KIT.fill(p[0],x,y),x,y,[1,2,10],p[1]||null):plus(`${x} + ${y} = ?`,x,y,x+y>99?[1,10,100]:[1,2,10])};
+const sub=(a,b,p)=>{const [x,y]=[a(),b()];return p?minus(KIT.fill(p[0],x,y),x,y,[1,2,10],p[1]||null):minus(`${x} − ${y} = ?`,x,y,x>120?[1,10,100].filter(s=>s<x-y||s===1):[1,2,10])};
 const miss=(lo,hi,lo2,hi2)=>()=>{const a=R(lo,hi),b=R(lo2,hi2);return pick([()=>n(`${a} + ? = ${a+b}`,b,[1,2,10],['Take away the part you know.',`${a+b} − ${a} = ${b}`]),()=>n(`? − ${b} = ${a}`,a+b,[1,2,10],[`Put the ${b} back.`,`${a} + ${b} = ${a+b}`]),()=>n(`${a+b} − ? = ${a}`,b,[1,2,10],[`Find the gap between ${a} and ${a+b}.`,`${a+b} − ${a} = ${b}`])])()};
 const times=(ts,mx=12)=>()=>{const a=pick(ts),b=R(2,mx);return n(R(0,1)?`${b} × ${a} = ?`:`${a} × ${b} = ?`,a*b,[a,b,1],mulHow(a,b),null,undefined,a*b<=60&&b<=8?dots(Math.min(a,b),Math.max(a,b)):null)};
 const divs=(ts,mx=12)=>()=>{const a=pick(ts),b=R(2,mx);return n(`${a*b} ÷ ${a} = ?`,b,[1,2],divHow(a*b,a,b),null,undefined,a<=5&&b<=10?groups(a,b):null)};
@@ -30,7 +30,7 @@ const hand=(h,m)=>[m?`The short red hand is past ${h}${m>30?` and nearly at ${h%
 const clk=(ms,wordy)=>()=>{const h=R(1,12),m=pick(ms),x=h%12+1;if(wordy)return c('What time is it?',say(h,m),others(say(h,m),[say(h,0),say(h,15),say(h,30),say(h,45),say(x,m)]),hand(h,m),clock(h,m));const a=tw([h,m]);return c('What time does the clock show?',a,[tw([x,m]),tw([h,m===30?5:(60-m)%60||30])],hand(h,m),clock(h,m))};
 const frac=(ds,all)=>()=>{const d=pick(ds),k=all?R(1,d-1):1,w=others(`${k}/${d}`,[`1/${d}`,`${k}/${d+1}`,`1/${d+1}`,`${d-1}/${d}`,`1/${d+2}`].filter((x,i,a)=>a.indexOf(x)===i&&x!==`${k}/${d}`));return c('What fraction is coloured?',`${k}/${d}`,w,[`There are ${d} equal parts. That goes at the bottom.`,`${k} ${k>1?'are':'is'} coloured. That goes on top.`],pie(k,d))};
 const fof=(l,mx=6)=>()=>{const [a,d]=pick(l),u=R(1,mx),t=u*d;return n(`What is ${a}/${d} of ${t}?`,u*a,[1,2,u],[`Share ${t} into ${d} equal groups: ${t} ÷ ${d} = ${u}.`,a>1?`Take ${a} groups: ${a} × ${u} = ${u*a}.`:`One group is ${u}.`],t<=20?set(t,0):null,undefined,d<=5&&u<=10?groups(d,u):null)};
-const story=(t,pic,op,A,B,f)=>()=>{const a=R(...A),b=R(...B);return (op==='+'?plus:minus)(t.replace('A',a).replace('B',b),a,b,[1,2,10],pic,f)};
+const story=(t,pic,op,A,B,f)=>()=>{const a=R(...A),b=R(...B);return (op==='+'?plus:minus)(KIT.fill(t,a,b),a,b,[1,2,10],pic,f)};
 const look=(y,a,b)=>()=>COURSE[y].maths[R(a,b)-1].make();
 const cm=x=>x+' cm',p=x=>x+'p',L=x=>'£'+x,g=x=>x+' g',kg=x=>x+' kg',ml=x=>x+' ml',li=x=>x+' litres',deg=x=>x+' °C';
 const count=(l)=>{let k=0;return['Start with the biggest coin and count on.',l.map(v=>(k+=v)+'p').join(', ')]};

@@ -11,7 +11,7 @@ const sum=(a,b,q,pic,f)=>n(q||`${a} + ${b} = ?`,a+b,[1,2],[`Start at ${Math.max(
 const take=(a,b,q,pic,f)=>n(q||`${a} − ${b} = ?`,a-b,[1,2],[`Start at ${a}. Count back ${b}.`,`${a} − ${b} = ${a-b}`],pic||null,f,b?hops(a,-1,b):null);
 const plus=(top,lo=1)=>()=>{const a=R(lo,top-1);return sum(a,R(1,Math.min(9,top-a)))};
 const minus=(lo,hi,mx=9)=>()=>{const a=R(lo,hi);return take(a,R(1,Math.min(mx,a)))};
-const tell=(op,top,...l)=>()=>{const [q,pic]=pick(l);if(op==='+'){const a=R(2,top-2),b=R(1,Math.min(6,top-a));return sum(a,b,q.replace('A',a).replace('B',b),pic)}const a=R(4,top),b=R(1,Math.min(6,a-1));return take(a,b,q.replace('A',a).replace('B',b),pic)};
+const tell=(op,top,...l)=>()=>{const [q,pic]=pick(l);if(op==='+'){const a=R(2,top-2),b=R(1,Math.min(6,top-a));return sum(a,b,KIT.fill(q,a,b),pic)}const a=R(4,top),b=R(1,Math.min(6,a-1));return take(a,b,KIT.fill(q,a,b),pic)};
 const bond=t=>()=>{const a=R(0,t);return n(`${a} + ? = ${t}`,t-a,[1,2],[`${a} are coloured. Count the white ones.`,`${a} + ${t-a} = ${t}`],set(t,a))};
 const words=(lo,hi)=>()=>{const k=R(lo,hi),o=others(k,[k-1,k+1,k+2,k-2].filter(x=>x>=0));return R(0,1)?c(`Which number is ${word(k)}?`,k,o,`${word(k)} is written ${k}.`):c(`How do you write ${k} as a word?`,word(k),o.map(word),`${k} is ${word(k)}.`)};
 const which=(lo,hi)=>()=>{const l=three(lo,hi),g=R(0,1);return c(`Which number is the ${g?'biggest':'smallest'}?`,g?l[2]:l[0],g?l.slice(0,2):l.slice(1),`In order: ${l.join(', ')}.`)};
