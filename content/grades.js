@@ -22,7 +22,8 @@ const GRADES = {
   5:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
   6:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
   7:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
-  8:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re']};
+  8:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
+  9:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re']};
 const GRADE_LEVELS = {};
 /* The school year: 39 weeks of 5 lessons. */
 const TERMS = [['Autumn term',1,14],['Spring term',15,26],['Summer term',27,39]];
