@@ -243,6 +243,8 @@ Which one is direct speech?|“Hurry up,” said Dad.|Dad told us to hurry up.|D
 Which one is reported speech?|Mia said that it was late.|“It is late,” said Mia.|Mia said, “It is late.”|There are no speech marks.
 How do you show who is speaking without said?|Add what they do: Max grinned. “I know.”|Leave out the speech marks|Use a new page|The action tells you who it is.`);
 
+/* Year 6 uses these too */
+KIT.E5={bankOf,rel,modal,perhaps,paren,clear,link,tense,mean,dictn,fix,read,lit,hyph,hom,root,act,quote};
 COURSE[5].english=[
 /* ---- autumn term ---- */
 wk('Words ending in -cious and -tious','If the root word ends in ce, use -cious: space, spacious.','','vi[cious]/tious/shus pre[cious]/tious/shus con[scious]/tious/shious deli[cious]/tious/shus mali[cious]/tious/shus ambi[tious]/cious/shus infec[tious]/cious/shus nutri[tious]/cious/shus','birthday-cake',mean,tense),
