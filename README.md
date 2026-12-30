@@ -9,3 +9,4 @@ A learning game. You choose a country, then a school year. The United Kingdom is
 Pictures: Microsoft Fluent Emoji (flat), MIT License, Copyright (c) Microsoft Corporation.
 
 - `cloud.js` keeps online accounts and circles in the owner's free Firebase project. `firestore.rules` holds the database rules.
+- `content/load.js` brings in the lessons of one school year when a player chooses it, so the game opens fast. A new content file must be added to its lists, not to `index.html`. A file must not need another year's lessons, except maths and English, which may use earlier years.

@@ -30,7 +30,7 @@ function leaveRace(){RC.room?.leave();Object.assign(RC,{room:null,others:[],type
 const racers=()=>[{me:1,w:save.racer[0],a:save.racer[1],s:RC.score,k:RC.k,d:!!RC.done},...RC.others.filter(o=>o.go===RC.round)];
 
 /* ---- playing ---- */
-function startRace(round){Object.assign(RC,{round,score:0,k:0,done:0,missed:[],typed:[],step:'play',msg:''});RC.others=RC.others.filter(o=>!o.left);
+function startRace(round){const code=RC.code,g=+raceYear(code);if(!LOAD.ready(g))return LOAD.wait(g,()=>{if(RC.code===code&&shown==='race')startRace(round)});Object.assign(RC,{round,score:0,k:0,done:0,missed:[],typed:[],step:'play',msg:''});RC.others=RC.others.filter(o=>!o.left);
  Z={qs:raceQuestions(RC.code,round),s:'race',g:+raceYear(RC.code),k:0,asked:-1,res:[],got:0,ended:0,lang:'en',world:(+RC.code[3]+round)%6,friend:'unicorn'};Z.w=WORLDS[Z.world];mode='race';paused=false;parts=[];$('field').innerHTML='';$('ask').classList.remove('on');hud();show('hud');document.activeElement?.blur?.();tellRoom();
  const z=Z;RC.count=3;sfx.tap();const step=()=>{if(z!==Z||mode!=='race')return;if(--RC.count>0){sfx.tap();setTimeout(step,800)}else{sfx.yes();raceAsk()}};setTimeout(step,800)}
 function raceAsk(){const z=Z,q=Z.qs[Z.k];ask();RC.t0=performance.now();$('tiles').innerHTML=q.opts.map(o=>`<button>${esc(o.s)}</button>`).join('');$('tiles').className=q.opts.every(o=>o.s.length<8)?'short':'';
@@ -60,7 +60,7 @@ function raceDraw(){if(shown!=='race'&&mode==='home'&&$('race').className.includ
  B.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;wake();if(d.a!==undefined){save.racer=[w,+d.a];keep();sfx.tap();raceDraw()}else if(d.w!==undefined){save.racer=[+d.w,a];keep();sfx.tap();raceDraw()}else if(d.make)lobby((d.make<10?d.make+R(0,9):'0'+(R(0,4)+(d.make>10?5:0)))+String(R(0,99)).padStart(2,'0'));else if(b.id==='rGo')startRace(RC.round+1);else if(b.id==='rSee')review(0)};
  B.onsubmit=e=>{e.preventDefault();const v=$('rIn').value.trim().toUpperCase();if(RC.step==='start'){if(/^\d{4}$/.test(v)&&RACE_YEARS.includes(raceYear(v)))return lobby(v);RC.msg='That is not a race code. Check the 4 numbers.'}else{const p=readCode(v);if(!p)RC.msg='That code does not fit this race. Check each letter.';else if(v===scoreCode(w,a,RC.score))RC.msg='That is your own code.';else if(RC.typed.some(x=>x.code===v))RC.msg='You already added that friend.';else{RC.typed.push({...p,typed:1,code:v});RC.msg='';$('rIn').value='';sfx.yes()}}if(RC.msg)sfx.oops();raceDraw()}}
 const racers0=()=>[{me:1,w:save.racer[0],a:save.racer[1]},...RC.others.filter(o=>!o.left)];
-function lobby(code){Object.assign(RC,{code,round:0,score:0,k:0,done:0,step:'lobby',others:[],typed:[],msg:''});sfx.tap();raceDraw();$('race').scrollTop=0;enterRoom()}
+function lobby(code){Object.assign(RC,{code,round:0,score:0,k:0,done:0,step:'lobby',others:[],typed:[],msg:''});sfx.tap();raceDraw();$('race').scrollTop=0;LOAD.get(+raceYear(code)).catch(()=>{});enterRoom()}
 function review(i){const q=RC.missed[i];if(!q){show('race');return raceDraw()}explain(q,()=>review(i+1))}
 NET.onState(()=>{if(NET.state==='on')enterRoom();if(shown==='race'&&RC.step==='lobby')raceDraw()});NET.connect();
 boot();

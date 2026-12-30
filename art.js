@@ -18,6 +18,7 @@ const WORLDS = [
 const el=(x,y,a,b,f,r=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,r,0,TAU);c.fill()};
 const poly=(p,f)=>{c.fillStyle=f;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()};
 const line=(w,s,f)=>{c.lineWidth=w;c.strokeStyle=s;c.lineCap=c.lineJoin='round';c.beginPath();f();c.stroke()};
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min([].concat(r)[0],w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}; /* older iPhones */
 const rr=(x,y,w,h,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
 const P2={star:new Path2D(STAR),heart:new Path2D(HEART)};
 function badge(k,x,y,s,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.scale(s/24,s/24);c.translate(-12,-12);c.lineJoin='round';c.lineWidth=2.4;c.strokeStyle=k==='star'?'#d98a00':'#c72458';c.stroke(P2[k]);c.fillStyle=k==='star'?'#ffcc2e':'#ff4f7f';c.fill(P2[k]);c.restore();el(x-s*.12,y-s*.14,s*.08,s*.05,'rgba(255,255,255,.85)',-.6)}

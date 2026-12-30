@@ -555,6 +555,7 @@ What does HTML stand for?|HyperText Markup Language|High Tech Machine Link|Home 
 What is the best thing to make next?|Something that helps someone you know|A virus|Nothing|Small and useful beats big and never done.`),
 cb('The whole year look back',1,38,'trophy','This is everything you learned in Year 11. Well done for getting here!')
 ];
+COURSE[11].computing.days=1;
 COURSE[11].art=[
 /* ---- autumn term: finish the portfolio ---- */
 a('Finish your portfolio','Show how you got there.','file-folder',`
@@ -1103,6 +1104,7 @@ What is the best way to get better at drawing?|Draw a little every day|Buy bette
 What should you do on a page that scares you?|Make a mark|Close the book|Ask for a new one|The worst page is an empty one.`),
 ab('The whole year look back',1,38,'trophy','This is everything you learned in Year 11. Well done for getting here!')
 ];
+COURSE[11].art.days=1;
 COURSE[11].dt=[
 /* ---- autumn term: exam theory and food ---- */
 d('One subject, many skills','Core, special, and making.','toolbox',`
@@ -1655,4 +1657,5 @@ What does CAD stand for?|Computer-aided design|Cut and draw|Card and dye|CAM is 
 What makes a design great?|It makes life better for someone|It is dear|It is new|Think of who you can help.`),
 db('The whole year look back',1,38,'trophy','This is everything you learned in Year 11. Well done for getting here!')
 ];
+COURSE[11].dt.days=1;
 }

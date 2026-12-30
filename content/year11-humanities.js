@@ -553,6 +553,7 @@ How do you make a judgement strong?|Say why one reason matters more|Say all are 
 Why does history matter after school?|It teaches you to ask: how do you know?|It is full of dates|It is over|You will need that every day.`),
 hb('The whole year look back',1,38,'trophy','This is everything you learned in Year 11. Well done for getting here!')
 ];
+COURSE[11].history.days=1;
 
 COURSE[11].geography=[
 /* ---- autumn term: skills, hazards, UK land ---- */
@@ -1107,4 +1108,5 @@ What is the best way to be a good geographer?|Go outside and ask why|Stay in|Lea
 What is the most important question for your age?|How do we live well without wrecking the planet?|What is the capital of Peru?|How high is a hill?|Geography will not give one answer, but it helps you to choose.`),
 gb('The whole year look back',1,38,'trophy','This is everything you learned in Year 11. Well done for getting here!')
 ];
+COURSE[11].geography.days=1;
 }

@@ -556,6 +556,7 @@ Who went deaf and still wrote great music?|Beethoven|Vivaldi|Bowie|He wrote his 
 What is the oldest instrument of all?|The voice|The piano|The drum kit|You were born with it.`),
 mb('The whole year look back',1,38,'trophy','This is everything you learned in Year 11. Well done for getting here!')
 ];
+COURSE[11].music.days=1;
 COURSE[11].pe=[
 /* ---- autumn term: the body in the exam, and some new sports ---- */
 p('Two papers and three sports','What counts for your grade?','spiral-calendar',`
@@ -1105,6 +1106,7 @@ How many rings are on the Olympic flag?|5|4|7|One for each part of the world.
 What is the most important thing that you learned in PE?|I can get better at hard things|I must win|I hate rain|Take it with you.`),
 pb('The whole year look back',1,38,'trophy','This is everything you learned in Year 11. Well done for getting here!')
 ];
+COURSE[11].pe.days=1;
 COURSE[11].re=[
 /* ---- autumn term: Christianity, Islam and Judaism in depth ---- */
 r('How to win marks in RE','Say it. Back it up. See the other side.','pencil',`
@@ -1654,4 +1656,5 @@ Who gave the Sermon on the Mount?|Jesus|Moses|Muhammad|Blessed are the peacemake
 What is the best thing to take from RE?|I can understand someone who is not like me|I know it all|I was right|The world needs that.`),
 rb('The whole year look back',1,38,'trophy','This is everything you learned in Year 11. Well done for getting here!')
 ];
+COURSE[11].re.days=1;
 }

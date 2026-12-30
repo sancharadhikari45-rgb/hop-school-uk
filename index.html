@@ -5,10 +5,23 @@
 <title>Education for All</title>
 <meta name="claude:search" content="A learning game for Years 1 to 11 that follows the national curriculum for England. Every subject is laid out as a 39-week school year, from maths and English to music, PE and French. Children answer questions in a hopping run, balloon popping, a river crossing and matching pairs, and see how to work out any question they miss. It has a country choice, accounts, story missions, races with a code, and a limit of one hour a day.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=b9833d83">
 </head>
 <body>
+<div id="loading" role="status"><div><b>Education for All</b><i></i><p>Getting the game ready...</p><div class="row"><button class="big" id="ldGo" hidden>Try again</button><button class="mid" id="ldBack" hidden>Back</button></div></div></div>
+<script>
+/* If a main file does not arrive, say so. A blank page looks broken. */
+(() => {
+  const fail = () => {
+    if (window.booted) return;
+    document.querySelector('#loading p').textContent = 'The game did not load. Check the internet, then try again.';
+    document.getElementById('loading').className = 'stuck';
+    const b = document.getElementById('ldGo'); b.hidden = false; b.onclick = () => location.reload();
+  };
+  addEventListener('error', fail, true);
+  addEventListener('load', () => setTimeout(fail, 3000));
+})();
+</script>
 <canvas id="stage" role="img" aria-label="Game picture"></canvas>
 
 <section id="home" class="screen">
@@ -44,94 +57,17 @@
 <section id="win" class="screen pop"><div class="box"><canvas id="winpic" width="400" height="260"></canvas><h2 id="wt"></h2><span class="hs" id="wh"></span><p id="wp"></p><div class="row"><button class="big" id="bNext"></button><button class="mid" id="bAgain" data-u="again"></button></div></div></section>
 <section id="cert" class="screen pop"><div class="box paper"><canvas id="cpic" width="560" height="260"></canvas><h2 id="cT"></h2><p id="cP"></p><input id="cName" maxlength="24" autocomplete="off"><p id="cD"></p><button class="big" data-go="subjects" id="bCert" data-u="done"></button></div></section>
 
-<script src="content/pics.js"></script>
-<script src="content/grades.js"></script>
-<script src="content/countries.js"></script>
-<script src="content/helpers.js"></script>
-<script src="content/year2-maths.js"></script>
-<script src="content/year2-words.js"></script>
-<script src="content/year3.js"></script>
-<script src="content/course-maths.js"></script>
-<script src="content/course-english.js"></script>
-<script src="content/course-science.js"></script>
-<script src="content/course-history.js"></script>
-<script src="content/course-geography.js"></script>
-<script src="content/course-computing.js"></script>
-<script src="content/course-art.js"></script>
-<script src="content/course-dt.js"></script>
-<script src="content/course-music.js"></script>
-<script src="content/course-pe.js"></script>
-<script src="content/course-re.js"></script>
-<script src="content/course-french.js"></script>
-<script src="content/year1-maths.js"></script>
-<script src="content/year1-english.js"></script>
-<script src="content/year1-science.js"></script>
-<script src="content/year1-humanities.js"></script>
-<script src="content/year1-making.js"></script>
-<script src="content/year1-music-pe-re.js"></script>
-<script src="content/year4-maths.js"></script>
-<script src="content/year4-english.js"></script>
-<script src="content/year4-science.js"></script>
-<script src="content/year4-humanities.js"></script>
-<script src="content/year4-making.js"></script>
-<script src="content/year4-music-pe-re.js"></script>
-<script src="content/year4-french.js"></script>
-<script src="content/year5-maths.js"></script>
-<script src="content/year5-english.js"></script>
-<script src="content/year5-science.js"></script>
-<script src="content/year5-humanities.js"></script>
-<script src="content/year5-making.js"></script>
-<script src="content/year5-music-pe-re.js"></script>
-<script src="content/year5-french.js"></script>
-<script src="content/year6-maths.js"></script>
-<script src="content/year6-english.js"></script>
-<script src="content/year6-science.js"></script>
-<script src="content/year6-humanities.js"></script>
-<script src="content/year6-making.js"></script>
-<script src="content/year6-music-pe-re.js"></script>
-<script src="content/year6-french.js"></script>
-<script src="content/year7-maths.js"></script>
-<script src="content/year7-english.js"></script>
-<script src="content/year7-science.js"></script>
-<script src="content/year7-humanities.js"></script>
-<script src="content/year7-making.js"></script>
-<script src="content/year7-music-pe-re.js"></script>
-<script src="content/year7-french.js"></script>
-<script src="content/year8-maths.js"></script>
-<script src="content/year8-english.js"></script>
-<script src="content/year8-science.js"></script>
-<script src="content/year8-humanities.js"></script>
-<script src="content/year8-making.js"></script>
-<script src="content/year8-music-pe-re.js"></script>
-<script src="content/year8-french.js"></script>
-<script src="content/year9-maths.js"></script>
-<script src="content/year9-english.js"></script>
-<script src="content/year9-science.js"></script>
-<script src="content/year9-humanities.js"></script>
-<script src="content/year9-making.js"></script>
-<script src="content/year9-music-pe-re.js"></script>
-<script src="content/year9-french.js"></script>
-<script src="content/year10-maths.js"></script>
-<script src="content/year10-english.js"></script>
-<script src="content/year10-science.js"></script>
-<script src="content/year10-humanities.js"></script>
-<script src="content/year10-making.js"></script>
-<script src="content/year10-music-pe-re.js"></script>
-<script src="content/year10-french.js"></script>
-<script src="content/year11-maths.js"></script>
-<script src="content/year11-english.js"></script>
-<script src="content/year11-science.js"></script>
-<script src="content/year11-humanities.js"></script>
-<script src="content/year11-making.js"></script>
-<script src="content/year11-music-pe-re.js"></script>
-<script src="content/year11-french.js"></script>
-<script src="content/practice.js"></script>
-<script src="content/missions.js"></script>
-<script src="art.js"></script>
-<script src="net.js"></script>
-<script src="game.js"></script>
-<script src="cloud.js"></script>
-<script src="players.js"></script>
-<script src="race.js"></script>
+<script src="content/grades.js?v=b9833d83"></script>
+<script src="content/countries.js?v=b9833d83"></script>
+<script src="content/helpers.js?v=b9833d83"></script>
+<script src="content/load.js?v=b9833d83"></script>
+<script src="content/practice.js?v=b9833d83"></script>
+<script src="content/missions.js?v=b9833d83"></script>
+<script src="art.js?v=b9833d83"></script>
+<script src="net.js?v=b9833d83"></script>
+<script src="game.js?v=b9833d83"></script>
+<script src="cloud.js?v=b9833d83"></script>
+<script src="players.js?v=b9833d83"></script>
+<script src="race.js?v=b9833d83"></script>
 </body>
 </html>

@@ -479,5 +479,5 @@ You forget a word. What can you say?|{Comment dit-on ... en français ?}|{Au rev
 What do you wish your class?|{Bonnes vacances !}|{Bonne nuit !}|{Bon appétit !}|Have a good holiday!`),
 back('The whole year look back',1,38,'trophy','This is everything you learned in Year 5. Well done for getting here!')
 ];
-COURSE[5].french.days=COURSE[4].french.days||1;
+COURSE[5].french.days=1;
 }

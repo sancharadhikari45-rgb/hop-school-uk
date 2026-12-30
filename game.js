@@ -38,7 +38,7 @@ const earn=n=>{save.stars+=n;const m=monday(today());if(!save.week||save.week.m!
 /* lessons in a week of a course: 5, or 1 for the smaller subjects */
 const perWeek=(g,s)=>COURSE[g][s].days||5;
 const nLessons=(g,s)=>COURSE[g][s].length*perWeek(g,s), courseN=(g,s)=>(save.course[`${g}.${s}`]||{n:0}).n;
-const best=(g,s,i)=>save.best[`${g}.${s}.${i}`]||0, doneN=(g,s)=>GRADE_LEVELS[g][s].filter((_,i)=>best(g,s,i)).length, subDone=(g,s)=>doneN(g,s)===GRADE_LEVELS[g][s].length;
+const best=(g,s,i)=>save.best[`${g}.${s}.${i}`]||0, doneN=(g,s)=>GRADE_LEVELS[g][s].filter((_,i)=>best(g,s,i)).length, subDone=(g,s)=>LOAD.ready(g)&&doneN(g,s)===GRADE_LEVELS[g][s].length;
 
 /* ---------- two languages ---------- */
 const DEV='०१२३४५६७८९';
@@ -74,7 +74,8 @@ function speak(s,l,fr){
  const say=(x,lang)=>{const v=voice(lang);if(!v||!/[\p{L}\p{N}]/u.test(x))return;const u=new SpeechSynthesisUtterance(x.replace(/_+/g,' ... ').replace(/−/g,l==='ne'?' घटाउ ':' minus ').replace(/×/g,l==='ne'?' गुणा ':' times ').replace(/÷/g,l==='ne'?' भाग ':' divided by '));u.voice=v;u.lang=v.lang;u.rate=.85;synth.speak(u)};
  if(!fr?.length||!voice('fr'))return say(s,l);
  const words=[...fr].sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
- s.split(new RegExp(`(?<![\\p{L}])(${words})(?![\\p{L}])`,'iu')).forEach((x,i)=>say(x,i%2?'fr':l))}
+ let cut;try{cut=new RegExp(`(?<![\\p{L}])(${words})(?![\\p{L}])`,'iu')}catch(e){return say(s,l)} /* older iPhones */
+ s.split(cut).forEach((x,i)=>say(x,i%2?'fr':l))}
 function sayUI(){$('bSay').hidden=!voice(Z.qs?.[Z.k]?.lang||Z.lang);$('bSay2').hidden=!voice(Z.lang)}
 function soundUI(){for(const b of[$('bSound'),$('bSound2')]){b.innerHTML=ico.sound(save.sound);b.setAttribute('aria-pressed',save.sound)}}
 for(const b of[$('bSound'),$('bSound2')])b.onclick=()=>{save.sound=!save.sound;keep();soundUI();wake();sfx.tap()};
@@ -230,12 +231,13 @@ function paintHome(){const w=WORLDS[0],m=VW/2,g=VH-Math.max(150,VH*.3);scenery(w
  const j=Math.max(0,Math.sin(T*3))*20;el(m,g+38,46-j*.6,8,'rgba(59,29,74,.2)');animal(save.who,m-8,g+36-j,1.750,{t:T,hat:save.hat,air:j>2,happy:1});weather(w,VW,VH,T,0)}
 function show(id){if(timeUp()&&id!=='timeup'){id='timeup';mode='home';on($('upPic'),()=>{animal(save.who,130,235,2,{t:.5,hat:save.hat,happy:1});animal('unicorn',285,235,1.700,{t:.5,happy:1,flip:1})})}shown=id;for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id||(s.id==='hud'&&(id==='pause'||id==='how'))||(id==='intro'&&s.id===backTo()));
  if($(id).classList.contains('sheet')){$(id).tabIndex=-1;$(id).focus({preventScroll:true})}} /* focus lets the arrow and Page Down keys scroll */
-function go(id){sfx.tap();synth?.cancel();if(mode==='race'||id!=='race')leaveRace();mode='home';$('toast').className='';paused=false;$('field').innerHTML='';$('ask').classList.remove('on');$('cards').classList.remove('on');({countries:countriesUI,grades:gradesUI,subjects:subjectsUI,levels:levelsUI,dress:dressUI,weeks:weeksUI,missions:missionsUI,race:raceUI,players:playersUI}[id]||(()=>{}))();document.querySelectorAll('.bank').forEach(b=>b.textContent=save.stars);show(id);$(id).scrollTop=0}
+const LESSONS=['subjects','weeks','levels','missions'];
+function go(id){if(LESSONS.includes(id)&&!LOAD.ready(curG)&&!timeUp())return LOAD.wait(curG,()=>go(id));sfx.tap();synth?.cancel();if(mode==='race'||id!=='race')leaveRace();mode='home';$('toast').className='';paused=false;$('field').innerHTML='';$('ask').classList.remove('on');$('cards').classList.remove('on');({countries:countriesUI,grades:gradesUI,subjects:subjectsUI,levels:levelsUI,dress:dressUI,weeks:weeksUI,missions:missionsUI,race:raceUI,players:playersUI}[id]||(()=>{}))();document.querySelectorAll('.bank').forEach(b=>b.textContent=save.stars);show(id);$(id).scrollTop=0}
 function on(k,f){const o=c;c=k.getContext('2d');c.save();c.clearRect(0,0,k.width,k.height);f();c.restore();c=o}
 /* the first choice: which country's school? Only an open country has years to play */
 function countriesUI(){$('cGrid').innerHTML=COUNTRIES.map(c=>`<button class="card" aria-disabled="${!c.open}">${flag(c.id)}<span class="cap"><span>${c.n}</span><small>${c.open?'Ready to play':c.next?'Coming next':'Coming soon'}</small></span></button>`).join('');
  [...$('cGrid').children].forEach((b,i)=>b.onclick=()=>{const c=COUNTRIES[i];wake();if(!c.open){toast(`${c.n} is not ready yet. A new country is added each week.`);return sfx.oops()}go('grades')})}
-function gradesUI(){$('gGrid').innerHTML=Object.keys(GRADES).map(g=>{const r=GRADE_LEVELS[g];return`<button class="card ${r?'open':''}" data-n="${g}"><span>${t('grade')}</span><b>${say2(g)}</b><small>${save.exam[g]?t('yes'):t(r?'ready':'soon')}</small></button>`}).join('');for(const b of $('gGrid').children)b.onclick=()=>{setYear(+b.dataset.n);go('subjects')}}
+function gradesUI(){$('gGrid').innerHTML=Object.keys(GRADES).map(g=>{const r=1;return`<button class="card ${r?'open':''}" data-n="${g}"><span>${t('grade')}</span><b>${say2(g)}</b><small>${save.exam[g]?t('yes'):t(r?'ready':'soon')}</small></button>`}).join('');for(const b of $('gGrid').children)b.onclick=()=>{setYear(+b.dataset.n);go('subjects')}}
 const setYear=g=>{curG=g;save.year=g;keep()};
 function subjectsUI(){const r=GRADE_LEVELS[curG];$('sTitle').textContent=`${t('grade')} ${say2(curG)}`;$('sNote').textContent=r?'':t('notyet');
  $('sGrid').innerHTML=GRADES[curG].map(s=>{const co=COURSE[curG][s],n=co?courseN(curG,s):doneN(curG,s),m=co?nLessons(curG,s):r[s].length;return`<button class="card" data-s="${s}" style="--c:${SUBJECT[s].col}" aria-disabled="${!r}"><canvas width="440" height="250"></canvas><span class="cap"><span>${esc(say2(SUBJECT[s].n))}</span>${r?`<span class="bar"><i style="width:${n/m*100}%"></i></span><small>${save.lang==='ne'?`${say2(m)} मध्ये ${say2(n)}`:`${n} of ${m}`} ${co?'lessons done':t('passed')}</small>`:`<small>${t('soon')}</small>`}</span></button>`}).join('')+(r?`<button class="card" data-s="exam" style="--c:#8a5bd6" aria-disabled="${!examOpen()}"><canvas width="440" height="250"></canvas><span class="cap"><span>Year ${curG} test</span><small>${save.exam[curG]?t('cert'):examOpen()?`${examSize(curG)} questions from all your subjects`:'Finish every subject first'}</small></span></button>`:'');
@@ -255,7 +257,7 @@ function weeksUI(){const c=courseOf(curG,curS),W=COURSE[curG][curS],per=perWeek(
  $('bLesson').onclick=()=>{wake();open(curG,'course',c.n)};setTimeout(()=>shown==='weeks'&&now>2&&$('kList').querySelector('.now')?.scrollIntoView({block:'center'}),30)}
 /* ---------- missions ---------- */
 const partStars=(g,i)=>save.mis[`${g}.${i}`]||0, missionDone=(m,g)=>(g?[g]:Object.keys(GRADES)).some(y=>[0,1,2].every(k=>partStars(y,m*3+k)));
-const yearTabs=(id,again)=>{$(id).innerHTML=Object.keys(GRADES).map(g=>`<button class="mid" aria-pressed="${+g===curG}">Year ${g}</button>`).join('');[...$(id).children].forEach((b,i)=>b.onclick=()=>{setYear(+Object.keys(GRADES)[i]);sfx.tap();again()})};
+const yearTabs=(id,again)=>{$(id).innerHTML=Object.keys(GRADES).map(g=>`<button class="mid" aria-pressed="${+g===curG}">Year ${g}</button>`).join('');[...$(id).children].forEach((b,i)=>b.onclick=()=>{setYear(+Object.keys(GRADES)[i]);sfx.tap();LOAD.wait(curG,again)})};
 function missionsUI(){yearTabs('mYear',missionsUI);$('mGrid').innerHTML=MISSIONS.map((m,i)=>{const open=!i||missionDone(i-1,curG),n=[0,1,2].filter(k=>partStars(curG,i*3+k)).length;return`<button class="card" style="--c:#8a5bd6" aria-disabled="${!open}"><canvas width="440" height="250"></canvas><span class="cap"><span>${i+1}. ${esc(m.t)}</span>${open?`<span class="hs">${[0,1,2].map(k=>partStars(curG,i*3+k)?ico.star:ico.off).join('')}</span><small>${n===3?'Complete':`Part ${n+1} of 3`}</small>`:'<small>Finish the one before</small>'}</span></button>`}).join('');
  [...$('mGrid').children].forEach((b,i)=>{on(b.firstChild,()=>{el(220,232,110,14,'rgba(59,29,74,.2)');animal(MISSIONS[i].friend,212,232,2.100,{t:.5,happy:missionDone(i,curG)})});b.onclick=()=>{wake();if(b.getAttribute('aria-disabled')==='true')return sfx.oops();sfx.tap();const k=[0,1,2].find(k=>!partStars(curG,i*3+k))??0;open(curG,'mission',i*3+k)}})}
 /* ---------- one hour a day ---------- */
@@ -299,4 +301,6 @@ function paint(){c=main;c.setTransform(scale,0,0,scale,0,0);
 let last=0,acc=0,auto=true;
 function frame(n){requestAnimationFrame(frame);if(!auto)return;const d=Math.min(.1,(n-last)/1000);last=n;if(!paused){T+=d;music();if(mode!=='home'){acc+=d;while(acc>=1/60){update(1/60);acc-=1/60}}}paint()}
 /* called at the end of race.js, when every file is loaded */
-function boot(){usePlayer(slot);addEventListener('resize',size);size();soundUI();words();show('home');tick(0);requestAnimationFrame(frame)}
+function boot(){usePlayer(slot);addEventListener('resize',size);size();soundUI();words();show('home');tick(0);requestAnimationFrame(frame);window.booted=true;LOAD.hide();
+ const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap';document.head.append(l);
+ LOAD.get(curG).catch(()=>{})} /* the player's own year starts to arrive while they are on the home screen */
