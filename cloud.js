@@ -1,9 +1,9 @@
 /* ONLINE ACCOUNTS AND CIRCLES, kept in the owner's own free Firebase project. The database rules are in firestore.rules.
-   While FIREBASE is null everything here stays off and the game works on one device only.
+   If FIREBASE is set to null everything here stays off and the game works on one device only.
    What is stored: a made-up sign-in name, the player's progress, and for circles a made-up name, an animal and this week's stars. */
-const FIREBASE = null; // {apiKey:'...', projectId:'...'} from the Firebase web app settings. These two are public by design.
+const FIREBASE = {apiKey:'AIzaSyAWJzPfQtAfYSjO0NijK_Vug1KVzq-EDm4', projectId:'education-for-all-8da50'}; // from the Firebase web app settings. These two are public by design; the rules in firestore.rules guard the data.
 const CLOUD=(()=>{
-const AUTH='https://identitytoolkit.googleapis.com/v1/accounts:', on=!!FIREBASE;
+const AUTH='https://identitytoolkit.googleapis.com/v1/accounts:', inClaude=!!window.claude, on=!!FIREBASE&&!inClaude; /* a page inside Claude cannot reach Firebase */
 const ROOT=on?`projects/${FIREBASE.projectId}/databases/(default)/documents`:'', DB='https://firestore.googleapis.com/v1/'+ROOT;
 const loginKey=id=>slotKey(id)+'-login';
 const login=(id=slot)=>{try{return JSON.parse(localStorage.getItem(loginKey(id)))}catch(e){return null}};
@@ -58,4 +58,4 @@ const kick=(code,uid)=>doc(login(),'DELETE',`circles/${code}/members/${uid}`);
 async function leave(c){const l=login();if(c.mine){for(const p of await members(c.code))if(!p.me)await kick(c.code,p.uid);await doc(l,'DELETE',`circles/${c.code}/members/${l.uid}`);await doc(l,'DELETE',`circles/${c.code}`)}else await doc(l,'DELETE',`circles/${c.code}/members/${l.uid}`);save.circles=(save.circles||[]).filter(x=>x.code!==c.code);keep()}
 /* removes everything stored online for this player */
 async function erase(){const l=login();for(const c of[...(save.circles||[])])await leave(c);clearTimeout(timer);timer=0;await doc(l,'DELETE',`players/${l.uid}`);await post(`${AUTH}delete?key=${FIREBASE.apiKey}`,{idToken:await token(l)});setLogin(null)}
-return{on,login,setLogin,enter,create,check,sync,soon,flush,make,enterCircle,members,kick,leave,erase,join}})();
+return{on,inClaude,login,setLogin,enter,create,check,sync,soon,flush,make,enterCircle,members,kick,leave,erase,join}})();

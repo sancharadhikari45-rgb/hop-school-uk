@@ -7,3 +7,5 @@ A learning game. You choose a country, then a school year. The United Kingdom is
 - `DAILY_MINUTES`, `NEW_A_DAY` and `NEW_A_WEEK` at the top of `game.js` set the time limit and the pace.
 
 Pictures: Microsoft Fluent Emoji (flat), MIT License, Copyright (c) Microsoft Corporation.
+
+- `cloud.js` keeps online accounts and circles in the owner's free Firebase project. `firestore.rules` holds the database rules.
