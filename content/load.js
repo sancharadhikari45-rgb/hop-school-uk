@@ -6,8 +6,11 @@ const REST = ['science','humanities','making','music-pe-re','french'];
 const BASE = ['pics','year2-maths','year2-words','year3','course-maths','course-english','course-french'];
 const OLD = ['science','history','geography','computing','art','dt','music','pe','re'].map(s => 'course-' + s);
 const year = (g, list) => list.map(s => `year${g}-${s}`);
+/* other countries: the files of each school year, in order */
+const NEW = {102:['pics','nepal-kit','nepal2-practice','nepal2-maths','nepal2-english','nepal2-nepali','nepal2-sero']};
 /* from Year 4, maths and English reuse the question makers of the years before */
 const files = g => {
+  if (g >= 100) return NEW[g];
   if (g === 1) return [...BASE, ...year(1, ['maths','english','science','humanities','making','music-pe-re'])];
   if (g < 4) return [...BASE, ...OLD];
   const list = [...BASE];
@@ -37,11 +40,11 @@ const hide = () => { turn++; box.hidden = true };
 function wait(g, then) {
   if (done.has(g)) return then();
   const me = ++turn; box.hidden = again.hidden = true; box.className = ''; box.hidden = leave.hidden = false;
-  text.textContent = `Getting Year ${g} ready...`; bar.style.setProperty('--p', 0);
+  text.textContent = `Getting ${gradeName(g)} ready...`; bar.style.setProperty('--p', 0);
   leave.onclick = hide;
   get(g, p => me === turn && bar.style.setProperty('--p', p)).then(() => { if (me === turn) { hide(); then() } }, () => {
     if (me !== turn) return;
-    text.textContent = `Year ${g} did not load. Check the internet, then try again.`; box.className = 'stuck'; again.hidden = false; again.onclick = () => wait(g, then);
+    text.textContent = `${gradeName(g)} did not load. Check the internet, then try again.`; box.className = 'stuck'; again.hidden = false; again.onclick = () => wait(g, then);
   });
 }
 return { ready: g => done.has(g), get, wait, hide };

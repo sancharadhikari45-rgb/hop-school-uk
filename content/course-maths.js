@@ -1,7 +1,6 @@
 /* MATHS, A WHOLE SCHOOL YEAR. 39 weeks for Year 2 and 39 for Year 3, five lessons in every week.
    One line is one week: wk(title, tip, picture, question makers...). Every question is new each time and has worked steps.
    Weeks 1-14 are the autumn term, 15-26 spring, 27-39 summer. Never move a week: saved progress uses its number. */
-const COURSE = {2:{},3:{}};
 {
 const {R,pick,shuf,num,how,S,I,blocks,dots,groups,clock,shape,pie,ruler,column,hops,addHow,subHow,mulHow,divHow,word,plus,minus,coins,set,thermo,tally,picto,turn,poly,bead,tm,solids,tenths,rect,angle,lines,chart,P3,clockR} = KIT;
 const wk=(t,tip,pic,...mk)=>({t,tip,pic,make:()=>pick(mk)()});

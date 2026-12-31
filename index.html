@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Education for All</title>
-<meta name="claude:search" content="A learning game for Years 1 to 11 that follows the national curriculum for England. Every subject is laid out as a 39-week school year, from maths and English to music, PE and French. Children answer questions in a hopping run, balloon popping, a river crossing and matching pairs, and see how to work out any question they miss. It has a country choice, accounts, story missions, races with a code, and a limit of one hour a day.">
+<meta name="claude:search" content="A learning game for school years 1 to 11 in the United Kingdom and Class 2 in Nepal. Every subject is laid out as a whole school year of short lessons. The Nepal class can be read in English or Nepali. Children answer questions in a hopping run, balloon popping, a river crossing and matching pairs, and see how to work out any question they miss. It has a country choice, accounts, story missions, races with a code, and a limit of one hour a day.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="style.css?v=6903df01">
+<link rel="stylesheet" href="style.css?v=775ba012">
 </head>
 <body>
 <div id="loading" role="status"><div><b>Education for All</b><i></i><p>Getting the game ready...</p><div class="row"><button class="big" id="ldGo" hidden>Try again</button><button class="mid" id="ldBack" hidden>Back</button></div></div></div>
@@ -25,7 +25,7 @@
 <canvas id="stage" role="img" aria-label="Game picture"></canvas>
 
 <section id="home" class="screen">
-  <div class="top"><button class="chip" id="bYear"></button><span class="sp"></span><span class="count"><i data-i="star"></i><b class="bank">0</b></span><button class="round" id="bSound" aria-label="Sound"></button></div>
+  <div class="top"><button class="chip" id="bYear"></button><button class="chip" id="bTongue" hidden></button><span class="sp"></span><span class="count"><i data-i="star"></i><b class="bank">0</b></span><button class="round" id="bSound" aria-label="Sound"></button></div>
   <h1 data-u="title"></h1>
   <span class="sp"></span>
   <p id="bubble" role="status"></p>
@@ -37,7 +37,7 @@
 
 <section id="friend" class="screen sheet"><header><button class="round" data-go="grades" aria-label="Back"></button><h2 data-u="friendQ"></h2></header><div class="grid" id="fGrid"></div></section>
 <section id="countries" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2 data-u="landQ"></h2></header><div class="grid" id="cGrid"></div></section>
-<section id="grades" class="screen sheet"><header><button class="round" data-go="countries" aria-label="Back"></button><h2 data-u="pickGrade"></h2></header><div class="grid" id="gGrid"></div></section>
+<section id="grades" class="screen sheet"><header><button class="round" data-go="countries" aria-label="Back"></button><h2 data-u="pickGrade"></h2></header><div class="row chips" id="gLang" hidden></div><div class="grid" id="gGrid"></div><p class="note" id="gNote"></p></section>
 <section id="subjects" class="screen sheet"><header><button class="round" data-go="grades" aria-label="Back"></button><h2 id="sTitle"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><p id="sNote" class="note"></p><div class="grid" id="sGrid"></div></section>
 <section id="weeks" class="screen sheet"><header><button class="round" data-go="subjects" aria-label="Back"></button><h2 id="kTitle"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><p id="kNote" class="note"></p><div id="kList"></div><div class="dock"><button class="big" id="bLesson"></button><button class="mid" id="bMore" data-u="more"></button></div></section>
 <section id="missions" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2 data-u="missions"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><div class="grid" id="mGrid"></div></section>
@@ -65,18 +65,18 @@
 <section id="win" class="screen pop"><div class="box"><canvas id="winpic" width="400" height="260"></canvas><h2 id="wt"></h2><span class="hs" id="wh"></span><p id="wGot"></p><p id="wp"></p><div class="row"><button class="big" id="bNext"></button><button class="mid" id="bAgain" data-u="again"></button></div></div></section>
 <section id="cert" class="screen pop"><div class="box paper"><canvas id="cpic" width="560" height="260"></canvas><h2 id="cT"></h2><p id="cP"></p><input id="cName" maxlength="24" autocomplete="off"><p id="cD"></p><button class="big" data-go="subjects" id="bCert" data-u="done"></button></div></section>
 
-<script src="content/countries.js?v=6903df01"></script>
-<script src="content/grades.js?v=6903df01"></script>
-<script src="content/icons.js?v=6903df01"></script>
-<script src="content/helpers.js?v=6903df01"></script>
-<script src="content/load.js?v=6903df01"></script>
-<script src="content/practice.js?v=6903df01"></script>
-<script src="content/missions.js?v=6903df01"></script>
-<script src="art.js?v=6903df01"></script>
-<script src="net.js?v=6903df01"></script>
-<script src="game.js?v=6903df01"></script>
-<script src="cloud.js?v=6903df01"></script>
-<script src="players.js?v=6903df01"></script>
-<script src="race.js?v=6903df01"></script>
+<script src="content/countries.js?v=775ba012"></script>
+<script src="content/grades.js?v=775ba012"></script>
+<script src="content/icons.js?v=775ba012"></script>
+<script src="content/helpers.js?v=775ba012"></script>
+<script src="content/load.js?v=775ba012"></script>
+<script src="content/practice.js?v=775ba012"></script>
+<script src="content/missions.js?v=775ba012"></script>
+<script src="art.js?v=775ba012"></script>
+<script src="net.js?v=775ba012"></script>
+<script src="game.js?v=775ba012"></script>
+<script src="cloud.js?v=775ba012"></script>
+<script src="players.js?v=775ba012"></script>
+<script src="race.js?v=775ba012"></script>
 </body>
 </html>

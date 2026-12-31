@@ -1,8 +1,8 @@
 /* British edition: the national curriculum for England. A new year needs a line in GRADES and a COURSE for each subject. */
 const EDITION = {key:'hop-school-uk-v1', open:2, oneLanguage:true, words:{pickGrade:'Which year?', grade:'Year'}};
 const SUBJECT = {
-  english:  {n:'English',              col:'#23a9d8', friend:'duck',     world:1},
-  maths:    {n:'Maths',                col:'#ff8a3d', friend:'penguin',  world:0},
+  english:  {n:['English','अङ्ग्रेजी'],              col:'#23a9d8', friend:'duck',     world:1},
+  maths:    {n:['Maths','गणित'],                col:'#ff8a3d', friend:'penguin',  world:0},
   science:  {n:'Science',              col:'#43b35a', friend:'turtle',   world:2},
   history:  {n:'History',              col:'#b5764a', friend:'badger',   world:3},
   geography:{n:'Geography',            col:'#1fa79a', friend:'koala',    world:1},
@@ -12,7 +12,9 @@ const SUBJECT = {
   music:    {n:'Music',                col:'#9a6be0', friend:'dragon',   world:5},
   pe:       {n:'Physical education',   col:'#e8476f', friend:'fox',      world:3},
   french:   {n:'Languages: French',    col:'#4f86d9', friend:'hedgehog', world:2},
-  re:       {n:'Religious education',  col:'#c08a2e', friend:'panda',    world:4}
+  re:       {n:'Religious education',  col:'#c08a2e', friend:'panda',    world:4},
+  nepali:   {n:['Nepali','नेपाली'],     col:'#e8476f', friend:'hedgehog', world:2},
+  sero:     {n:['Hamro Serofero','हाम्रो सेरोफेरो'], col:'#43b35a', friend:'turtle', world:3}
 };
 const GRADES = {
   1:['maths','english','science','history','geography','computing','art','dt','music','pe','re'],
@@ -25,9 +27,10 @@ const GRADES = {
   8:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
   9:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
   10:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
-  11:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re']};
+  11:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
+  102:['maths','english','nepali','sero']};
 const GRADE_LEVELS = {};
 /* A school year is saved by its number. The United Kingdom uses 1 to 11. Another country adds its own hundred, so Class 2 in Nepal is 102. */
 const landOf = g => COUNTRIES[Math.floor(g/100)], gradeNo = g => g%100, yearsOf = k => Object.keys(GRADES).map(Number).filter(g => Math.floor(g/100) === k);
 /* The school year: 39 weeks of 5 lessons. */
-const TERMS = [['Autumn term',1,14],['Spring term',15,26],['Summer term',27,39]];
+const TERMS = [['Autumn term',1,14],['Spring term',15,26],['Summer term',27,39]], termsOf = g => landOf(g).terms || TERMS;

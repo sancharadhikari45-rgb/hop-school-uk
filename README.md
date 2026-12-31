@@ -10,3 +10,16 @@ Pictures: Microsoft Fluent Emoji (flat), MIT License, Copyright (c) Microsoft Co
 
 - `cloud.js` keeps online accounts and circles in the owner's free Firebase project. `firestore.rules` holds the database rules.
 - `content/load.js` brings in the lessons of one school year when a player chooses it, so the game opens fast. A new content file must be added to its lists, not to `index.html`. A file must not need another year's lessons, except maths and English, which may use earlier years.
+
+## Countries
+
+The United Kingdom has Years 1 to 11 (39 weeks a year). Nepal has Class 2 (32 weeks), and more classes will follow.
+
+- `content/countries.js`: the countries. `open:1` opens one, `next:1` marks the one that comes next, `both:1` gives it an English and Nepali switch, `word` and `terms` name its school years and terms.
+- A school year is saved by its number: the country's place in that list times 100, plus the class. Nepal Class 2 is 102. The United Kingdom keeps 1 to 11.
+- To add a class: write its files in `content/`, list them under that number in `NEW` in `content/load.js`, and add a line to `GRADES` in `content/grades.js`.
+- `content/nepal-kit.js` explains the short way to write Nepal's weeks. Never move a week after it is online, because saved progress uses its number.
+- A race code with five numbers starts with the country (1 is Nepal).
+- `content/icons.js` holds the small menu pictures.
+
+Nepal Class 2 follows the ten English themes of the Curriculum Development Centre's Class 2 curriculum. The maths and Hamro Serofero topics follow its primary curriculum document. The Nepali weeks were planned for this game, because the official Nepali list could not be read.

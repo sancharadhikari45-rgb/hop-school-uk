@@ -1,9 +1,10 @@
 /* COUNTRIES on the first screen, in the order they are added. open: it has years to play. next: it is the one being made now.
+   both: a child can read it in English or in Nepali. word and terms: what a school year and its parts are called. more: some years are still being made.
    Each flag is drawn in a 60 x 40 box. */
 const COUNTRIES=[
  {id:'uk',n:'United Kingdom',open:1},
- {id:'nepal',n:'Nepal',next:1},
- {id:'india',n:'India'},
+ {id:'nepal',n:'Nepal',open:1,more:1,both:1,word:['Class','कक्षा'],terms:[[['First term','पहिलो त्रैमासिक'],1,11],[['Second term','दोस्रो त्रैमासिक'],12,22],[['Third term','तेस्रो त्रैमासिक'],23,32]]},
+ {id:'india',n:'India',next:1},
  {id:'japan',n:'Japan'},
  {id:'usa',n:'USA'},
  {id:'australia',n:'Australia'},

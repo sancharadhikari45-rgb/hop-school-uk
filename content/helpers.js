@@ -1,4 +1,6 @@
 /* Helpers for writing content: question lines, number questions and drawn pictures. */
+/* every course: COURSE[school year][subject] is a list of weeks */
+const COURSE = {2:{},3:{}};
 const KIT = (() => {
 const T = s => { s = String(s).trim(); const i = s.indexOf('~'); return i < 0 ? s : [s.slice(0,i).trim(), s.slice(i+1).trim()] };
 const bank = s => s.trim().split('\n').map(l => { const f = l.split('|').map(x=>x.trim()), h = f.find(x=>x.length>1&&x[0]==='!'), [q,p,a,...w] = f.filter(x=>x!==h); return {q:T(q), pic:p||null, a:T(a), w:w.map(T), how:h?[T(h.slice(1))]:null} });
