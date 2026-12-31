@@ -16,7 +16,10 @@ const SUBJECT = {
   nepali:   {n:['Nepali','नेपाली'],     col:'#e8476f', friend:'hedgehog', world:2},
   sero:     {n:['Hamro Serofero','हाम्रो सेरोफेरो'], col:'#43b35a', friend:'turtle', world:3},
   social:   {n:['Social studies','सामाजिक अध्ययन'], col:'#b5764a', friend:'badger', world:3},
-  health:   {n:['Health and arts','स्वास्थ्य र सिर्जनात्मक कला'], col:'#9a6be0', friend:'fox', world:4}
+  health:   {n:['Health and arts','स्वास्थ्य र सिर्जनात्मक कला'], col:'#9a6be0', friend:'fox', world:4},
+  physics:  {n:['Physics','भौतिक विज्ञान'], col:'#4f86d9', friend:'panda', world:0},
+  chemistry:{n:['Chemistry','रसायन विज्ञान'], col:'#1fa79a', friend:'dragon', world:5},
+  biology:  {n:['Biology','जीव विज्ञान'], col:'#43b35a', friend:'turtle', world:2}
 };
 const GRADES = {
   1:['maths','english','science','history','geography','computing','art','dt','music','pe','re'],
@@ -32,7 +35,8 @@ const GRADES = {
   11:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
   101:['maths','english','nepali','sero'], 102:['maths','english','nepali','sero'], 103:['maths','english','nepali','sero'],
   104:['maths','english','nepali','science','social','health'],
-  105:['maths','english','nepali','science','social','health'],106:['maths','english','nepali','science','social','health'],107:['maths','english','nepali','science','social','health'],108:['maths','english','nepali','science','social','health'],109:['maths','english','nepali','science','social','computing'],110:['maths','english','nepali','science','social','computing']};
+  105:['maths','english','nepali','science','social','health'],106:['maths','english','nepali','science','social','health'],107:['maths','english','nepali','science','social','health'],108:['maths','english','nepali','science','social','health'],109:['maths','english','nepali','science','social','computing'],110:['maths','english','nepali','science','social','computing'],
+  111:['maths','english','nepali','social','physics','chemistry','biology','computing']};
 const GRADE_LEVELS = {};
 /* A school year is saved by its number. The United Kingdom uses 1 to 11. Another country adds its own hundred, so Class 2 in Nepal is 102. */
 const landOf = g => COUNTRIES[Math.floor(g/100)], gradeNo = g => g%100, yearsOf = k => Object.keys(GRADES).map(Number).filter(g => Math.floor(g/100) === k);

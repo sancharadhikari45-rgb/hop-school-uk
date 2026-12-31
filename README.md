@@ -13,7 +13,7 @@ Pictures: Microsoft Fluent Emoji (flat), MIT License, Copyright (c) Microsoft Co
 
 ## Countries
 
-The United Kingdom has Years 1 to 11 (39 weeks a year). Nepal has Classes 1 to 10 (32 weeks each), and more classes will follow.
+The United Kingdom has Years 1 to 11 (39 weeks a year). Nepal has Classes 1 to 11 (32 weeks each; Class 11 has the science stream subjects), and more classes will follow.
 
 - `content/countries.js`: the countries. `open:1` opens one, `next:1` marks the one that comes next, `both:1` gives it an English and Nepali switch, `word` and `terms` name its school years and terms.
 - A school year is saved by its number: the country's place in that list times 100, plus the class. Nepal Class 1 is 101, Class 2 is 102, and so on. The United Kingdom keeps 1 to 11.
