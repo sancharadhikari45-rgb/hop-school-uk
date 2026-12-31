@@ -44,10 +44,11 @@ const nLessons=(g,s)=>COURSE[g][s].length*perWeek(g,s), courseN=(g,s)=>(save.cou
 const best=(g,s,i)=>save.best[`${g}.${s}.${i}`]||0, doneN=(g,s)=>GRADE_LEVELS[g][s].filter((_,i)=>best(g,s,i)).length, subDone=(g,s)=>LOAD.ready(g)&&doneN(g,s)===GRADE_LEVELS[g][s].length;
 
 /* ---------- two languages ---------- */
+/* code in a question stands between two invisible marks (U+2060) and keeps its own digits */
 /* a country with two languages can be read in either one. The others are in English */
 const twoTongues=()=>!!landOf(curG).both, tongue=()=>save.lang==='ne'&&twoTongues()?'ne':'en', T2=(en,ne)=>say2([en,ne]);
 const DEV='०१२३४५६७८९';
-const say2=(x,lang=tongue(),raw)=>{const s=String(Array.isArray(x)?x[lang==='ne'?1:0]:x);return lang==='ne'&&!raw?s.replace(/\d/g,d=>DEV[d]):s};
+const say2=(x,lang=tongue(),raw)=>{const s=String(Array.isArray(x)?x[lang==='ne'?1:0]:x);return lang==='ne'&&!raw?s.replace(/\u2060[^\u2060]*\u2060|\d/g,d=>DEV[d]||d):s};
 const t=k=>say2(U[k]);
 function words(){document.documentElement.lang=tongue();document.querySelectorAll('[data-u]').forEach(e=>e.textContent=t(e.dataset.u));}
 
@@ -124,7 +125,7 @@ function lesson(g,s,i){const n=perWeek(g,s),w=Math.floor(i/n),d=i%n,W=COURSE[g][
  return{t:n===1?l.t:[`${say2(l.t,'en')}: ${DAYS[d][0].toLowerCase()}`,`${say2(l.t,'ne')}: ${DAYS[d][1]}`],tip:l.tip,pic:l.pic||'light-bulb',game:d===4?'run':['pop','river','run'][(w+d)%3],make:()=>w&&Math.random()<share?old():l.make()}}
 /* classes with fewer subjects: the subject that stands in for one they do not have */
 const AS={history:'social',geography:'social',re:'social',computing:'science',dt:'science',art:'health',music:'health',pe:'health'};
-function missionPart(g,i){const m=MISSIONS[Math.floor(i/3)],p=m.parts[i%3],subs=[...new Set(p[1].map(s=>GRADE_LEVELS[g][s]?s:AS[s]&&GRADE_LEVELS[g][AS[s]]?AS[s]:'sero'))].filter(s=>GRADE_LEVELS[g][s]);return{t:[`${say2(m.t,'en')}: part ${i%3+1}`,`${say2(m.t,'ne')}: भाग ${i%3+1}`],tip:p[2],pic:null,game:p[0],subs}}
+function missionPart(g,i){const m=MISSIONS[Math.floor(i/3)],p=m.parts[i%3],subs=[...new Set(p[1].map(s=>GRADE_LEVELS[g][s]?s:AS[s]&&GRADE_LEVELS[g][AS[s]]?AS[s]:'sero'))].filter(s=>GRADE_LEVELS[g][s]);if(!subs.length)subs.push(...GRADES[g].slice(0,2));return{t:[`${say2(m.t,'en')}: part ${i%3+1}`,`${say2(m.t,'ne')}: भाग ${i%3+1}`],tip:p[2],pic:null,game:p[0],subs}}
 function open(g,s,i){const own=!BACK[s];Z={qs:[],g,s,i,sub:s==='course'?curS:s,lv:s==='exam'?{game:'run',t:T2(`${gradeName(g)} test`,`${gradeName(g)} परीक्षा`),tip:T2(`${examSize(g)} questions from all your subjects`,`सबै विषयका ${examSize(g)} प्रश्न`),pic:'closed-book'}:s==='course'?lesson(g,curS,i):s==='mission'?missionPart(g,i):GRADE_LEVELS[g][s][i],lang:langOf(s),world:s==='exam'?5:(i+(own?SUBJECT[s].world:0))%6,friend:s==='exam'?'unicorn':s==='mission'?MISSIONS[Math.floor(i/3)].friend:SUBJECT[own?s:curS].friend};
  $('iT').textContent=say2(Z.lv.t,Z.lang);$('iTip').textContent=say2(Z.lv.tip,Z.lang);$('iPic').innerHTML=picture(Z.lv.pic);$('iHow').textContent=t({run:'run',pop:'popg',river:'river',pairs:'pairs'}[Z.lv.game]);sayUI();show('intro');if(young())$('bSay2').onclick()}
 function begin(){wake();Object.assign(Z,{k:0,asked:-1,res:[],got:0,streak:0,ended:0,tries:0,round:1,used:[],w:WORLDS[Z.world]});parts=[];paused=false;$('field').innerHTML='';$('ask').classList.remove('on');$('cards').classList.remove('on');

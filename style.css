@@ -71,6 +71,8 @@ h1,h2,p{margin:0}
 /* question card */
 #ask{position:fixed;left:50%;top:calc(78px + var(--t));transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:var(--paper);border-radius:28px;padding:12px 14px 10px;display:none;gap:10px;box-shadow:0 8px 0 rgba(59,29,74,.22)}
 #ask.on{display:grid}
+/* a line of code in a question keeps its own line */
+#qt,#hq,#hs li{white-space:pre-line}
 #ask .top{display:flex;align-items:center;gap:14px}
 #qt{flex:1;font-size:clamp(20px,3.600vmin,27px);font-weight:800;line-height:1.25}
 #qpic:empty{display:none}#qpic svg{height:clamp(66px,15vmin,120px);width:auto;max-width:min(40vw,240px)}
