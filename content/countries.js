@@ -3,7 +3,7 @@
    Each flag is drawn in a 60 x 40 box. */
 const COUNTRIES=[
  {id:'uk',n:'United Kingdom',open:1},
- {id:'nepal',n:'Nepal',open:1,more:1,both:1,word:['Class','कक्षा'],terms:[[['First term','पहिलो त्रैमासिक'],1,11],[['Second term','दोस्रो त्रैमासिक'],12,22],[['Third term','तेस्रो त्रैमासिक'],23,32]]},
+ {id:'nepal',n:'Nepal',open:1,both:1,word:['Class','कक्षा'],terms:[[['First term','पहिलो त्रैमासिक'],1,11],[['Second term','दोस्रो त्रैमासिक'],12,22],[['Third term','तेस्रो त्रैमासिक'],23,32]]},
  {id:'india',n:'India',next:1},
  {id:'japan',n:'Japan'},
  {id:'usa',n:'USA'},
