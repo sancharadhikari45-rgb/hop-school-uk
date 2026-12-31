@@ -10,7 +10,8 @@ const year = (g, list) => list.map(s => `year${g}-${s}`);
 const NEW = {101:['pics','nepal-kit','nepal1-maths','nepal1-english','nepal1-nepali','nepal1-sero'],
   102:['pics','nepal-kit','nepal2-practice','nepal2-maths','nepal2-english','nepal2-nepali','nepal2-sero'],
   103:['pics','nepal-kit','nepal3-maths','nepal3-english','nepal3-nepali','nepal3-sero'],
-  104:['pics','nepal-kit','nepal4-maths','nepal4-english','nepal4-nepali','nepal4-science','nepal4-social','nepal4-health']};
+  104:['pics','nepal-kit','nepal4-maths','nepal4-english','nepal4-nepali','nepal4-science','nepal4-social','nepal4-health'],
+  105:['pics','nepal-kit','nepal5-maths','nepal5-english','nepal5-nepali','nepal5-science','nepal5-social','nepal5-health']};
 /* from Year 4, maths and English reuse the question makers of the years before */
 const files = g => {
   if (g >= 100) return NEW[g];
