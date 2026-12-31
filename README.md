@@ -13,13 +13,15 @@ Pictures: Microsoft Fluent Emoji (flat), MIT License, Copyright (c) Microsoft Co
 
 ## Countries
 
-The United Kingdom has Years 1 to 11 (39 weeks a year). Nepal has Classes 1 to 3 (32 weeks each), and more classes will follow.
+The United Kingdom has Years 1 to 11 (39 weeks a year). Nepal has Classes 1 to 4 (32 weeks each), and more classes will follow.
 
 - `content/countries.js`: the countries. `open:1` opens one, `next:1` marks the one that comes next, `both:1` gives it an English and Nepali switch, `word` and `terms` name its school years and terms.
-- A school year is saved by its number: the country's place in that list times 100, plus the class. Nepal Class 1 is 101, Class 2 is 102 and Class 3 is 103. The United Kingdom keeps 1 to 11.
+- A school year is saved by its number: the country's place in that list times 100, plus the class. Nepal Class 1 is 101, Class 2 is 102, and so on. The United Kingdom keeps 1 to 11.
 - To add a class: write its files in `content/`, list them under that number in `NEW` in `content/load.js`, and add a line to `GRADES` in `content/grades.js`.
 - `content/nepal-kit.js` explains the short way to write Nepal's weeks. Never move a week after it is online, because saved progress uses its number.
 - A race code with five numbers starts with the country (1 is Nepal).
 - `content/icons.js` holds the small menu pictures.
 
 Nepal Classes 1 to 3 follow the English themes of the Curriculum Development Centre's curriculum for each class. The maths and Hamro Serofero topics follow its primary curriculum document. The Nepali weeks were planned for this game, because the official Nepali list could not be read.
+
+Nepal Class 4 has six subjects: maths, English, Nepali, science and technology, social studies and human values, and health, physical and creative arts. Its weeks follow the units of the Class 4 books. The passages and questions were written for this game.
