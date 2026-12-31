@@ -27,5 +27,7 @@ const GRADES = {
   10:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
   11:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re']};
 const GRADE_LEVELS = {};
+/* A school year is saved by its number. The United Kingdom uses 1 to 11. Another country adds its own hundred, so Class 2 in Nepal is 102. */
+const landOf = g => COUNTRIES[Math.floor(g/100)], gradeNo = g => g%100, yearsOf = k => Object.keys(GRADES).map(Number).filter(g => Math.floor(g/100) === k);
 /* The school year: 39 weeks of 5 lessons. */
 const TERMS = [['Autumn term',1,14],['Spring term',15,26],['Summer term',27,39]];

@@ -5,7 +5,7 @@
 <title>Education for All</title>
 <meta name="claude:search" content="A learning game for Years 1 to 11 that follows the national curriculum for England. Every subject is laid out as a 39-week school year, from maths and English to music, PE and French. Children answer questions in a hopping run, balloon popping, a river crossing and matching pairs, and see how to work out any question they miss. It has a country choice, accounts, story missions, races with a code, and a limit of one hour a day.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="style.css?v=b9833d83">
+<link rel="stylesheet" href="style.css?v=6903df01">
 </head>
 <body>
 <div id="loading" role="status"><div><b>Education for All</b><i></i><p>Getting the game ready...</p><div class="row"><button class="big" id="ldGo" hidden>Try again</button><button class="mid" id="ldBack" hidden>Back</button></div></div></div>
@@ -25,17 +25,24 @@
 <canvas id="stage" role="img" aria-label="Game picture"></canvas>
 
 <section id="home" class="screen">
-  <div><h1 data-u="title"></h1><p id="hi"></p></div>
-  <div class="row"><button class="big" id="bPlay" data-u="play"></button><button class="mid" id="bRace" data-u="race"></button><button class="mid" id="bMis" data-u="missions"></button><button class="mid" id="bWho">Accounts</button><button class="mid" id="bDress" data-u="dress"></button><button class="mid" id="bLang"></button><button class="round" id="bSound" aria-label="Sound"></button><span class="count" id="left"></span></div>
+  <div class="top"><button class="chip" id="bYear"></button><span class="sp"></span><span class="count"><i data-i="star"></i><b class="bank">0</b></span><button class="round" id="bSound" aria-label="Sound"></button></div>
+  <h1 data-u="title"></h1>
+  <span class="sp"></span>
+  <p id="bubble" role="status"></p>
+  <div id="heroSpace"></div>
+  <button class="play" id="bPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><span data-u="play"></span></button>
+  <nav id="menu"><button id="bSubs"><i data-pic="books"></i><span data-u="subs"></span></button><button id="bMis"><i data-pic="world-map"></i><span data-u="missions"></span></button><button id="bWho"><i data-pic="two-hearts"></i><span data-u="friends"></span></button><button id="bDress"><i data-pic="crown"></i><span data-u="dress"></span></button></nav>
+  <p id="left"></p>
 </section>
 
-<section id="countries" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2>Which country?</h2></header><div class="grid" id="cGrid"></div></section>
+<section id="friend" class="screen sheet"><header><button class="round" data-go="grades" aria-label="Back"></button><h2 data-u="friendQ"></h2></header><div class="grid" id="fGrid"></div></section>
+<section id="countries" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2 data-u="landQ"></h2></header><div class="grid" id="cGrid"></div></section>
 <section id="grades" class="screen sheet"><header><button class="round" data-go="countries" aria-label="Back"></button><h2 data-u="pickGrade"></h2></header><div class="grid" id="gGrid"></div></section>
 <section id="subjects" class="screen sheet"><header><button class="round" data-go="grades" aria-label="Back"></button><h2 id="sTitle"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><p id="sNote" class="note"></p><div class="grid" id="sGrid"></div></section>
-<section id="weeks" class="screen sheet"><header><button class="round" data-go="subjects" aria-label="Back"></button><h2 id="kTitle"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><p id="kNote" class="note"></p><div class="row"><button class="big" id="bLesson">Start the lesson</button><button class="mid" id="bMore" data-u="more"></button></div><div id="kList"></div></section>
-<section id="missions" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2 data-u="missions"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><div class="row tabs" id="mYear"></div><div class="grid" id="mGrid"></div></section>
-<section id="race" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2 data-u="race"></h2></header><div id="rBox"></div></section>
-<section id="players" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2>Accounts and circle</h2></header><div id="pBox"></div></section>
+<section id="weeks" class="screen sheet"><header><button class="round" data-go="subjects" aria-label="Back"></button><h2 id="kTitle"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><p id="kNote" class="note"></p><div id="kList"></div><div class="dock"><button class="big" id="bLesson"></button><button class="mid" id="bMore" data-u="more"></button></div></section>
+<section id="missions" class="screen sheet"><header><button class="round" data-go="home" aria-label="Back"></button><h2 data-u="missions"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><div class="grid" id="mGrid"></div></section>
+<section id="race" class="screen sheet"><header><button class="round" data-go="players" aria-label="Back"></button><h2 data-u="race"></h2></header><div id="rBox"></div></section>
+<section id="players" class="screen sheet"><header><button class="round" id="pBack" aria-label="Back"></button><h2 id="pTitle"></h2><button class="round" id="cSee" aria-label="Refresh" hidden></button></header><div id="pBox"></div></section>
 <section id="levels" class="screen sheet"><header><button class="round" data-go="subjects" aria-label="Back"></button><h2 id="lTitle"></h2><span class="count"><i data-i="star"></i><b class="bank"></b></span></header><div class="grid" id="lGrid"></div></section>
 
 <section id="dress" class="screen sheet">
@@ -49,25 +56,27 @@
 <div id="ask"><div class="top"><span id="qpic"></span><p id="qt" aria-live="polite"></p><button class="round" id="bSay" aria-label="Read aloud"></button></div><div id="tiles"></div><div id="dots"></div></div>
 <div id="cards"></div>
 <div id="toast" role="status"></div>
+<div id="cheer" aria-hidden="true"></div>
 
 <section id="intro" class="screen pop"><div class="box"><h2 id="iT"></h2><span id="iPic"></span><p id="iTip"></p><p id="iHow"></p><div class="row"><button class="big" id="bStart" data-u="start"></button><button class="round" id="bSay2" aria-label="Read aloud"></button><button class="mid" id="bNo" data-u="back"></button></div></div></section>
 <section id="how" class="screen pop"><div class="box"><h2 data-u="how"></h2><p id="hq"></p><span id="hp"></span><ol id="hs"></ol><p class="ans"><span data-u="answer"></span> <b id="ha"></b></p><div class="row"><button class="big" id="bGot" data-u="gotit"></button><button class="round" id="bSay3" aria-label="Read aloud"></button></div></div></section>
 <section id="timeup" class="screen pop"><div class="box"><canvas id="upPic" width="400" height="260"></canvas><h2 data-u="upT"></h2><p data-u="upP"></p></div></section>
 <section id="pause" class="screen pop"><div class="box"><h2 data-u="rest"></h2><button class="big" id="bGo" data-u="keep"></button><div class="row"><button class="mid" id="bQuit" data-u="stop"></button><button class="round" id="bSound2" aria-label="Sound"></button></div></div></section>
-<section id="win" class="screen pop"><div class="box"><canvas id="winpic" width="400" height="260"></canvas><h2 id="wt"></h2><span class="hs" id="wh"></span><p id="wp"></p><div class="row"><button class="big" id="bNext"></button><button class="mid" id="bAgain" data-u="again"></button></div></div></section>
+<section id="win" class="screen pop"><div class="box"><canvas id="winpic" width="400" height="260"></canvas><h2 id="wt"></h2><span class="hs" id="wh"></span><p id="wGot"></p><p id="wp"></p><div class="row"><button class="big" id="bNext"></button><button class="mid" id="bAgain" data-u="again"></button></div></div></section>
 <section id="cert" class="screen pop"><div class="box paper"><canvas id="cpic" width="560" height="260"></canvas><h2 id="cT"></h2><p id="cP"></p><input id="cName" maxlength="24" autocomplete="off"><p id="cD"></p><button class="big" data-go="subjects" id="bCert" data-u="done"></button></div></section>
 
-<script src="content/grades.js?v=b9833d83"></script>
-<script src="content/countries.js?v=b9833d83"></script>
-<script src="content/helpers.js?v=b9833d83"></script>
-<script src="content/load.js?v=b9833d83"></script>
-<script src="content/practice.js?v=b9833d83"></script>
-<script src="content/missions.js?v=b9833d83"></script>
-<script src="art.js?v=b9833d83"></script>
-<script src="net.js?v=b9833d83"></script>
-<script src="game.js?v=b9833d83"></script>
-<script src="cloud.js?v=b9833d83"></script>
-<script src="players.js?v=b9833d83"></script>
-<script src="race.js?v=b9833d83"></script>
+<script src="content/countries.js?v=6903df01"></script>
+<script src="content/grades.js?v=6903df01"></script>
+<script src="content/icons.js?v=6903df01"></script>
+<script src="content/helpers.js?v=6903df01"></script>
+<script src="content/load.js?v=6903df01"></script>
+<script src="content/practice.js?v=6903df01"></script>
+<script src="content/missions.js?v=6903df01"></script>
+<script src="art.js?v=6903df01"></script>
+<script src="net.js?v=6903df01"></script>
+<script src="game.js?v=6903df01"></script>
+<script src="cloud.js?v=6903df01"></script>
+<script src="players.js?v=6903df01"></script>
+<script src="race.js?v=6903df01"></script>
 </body>
 </html>
