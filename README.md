@@ -13,7 +13,7 @@ Pictures: Microsoft Fluent Emoji (flat), MIT License, Copyright (c) Microsoft Co
 
 ## Countries
 
-The United Kingdom has Years 1 to 11 (39 weeks a year). Nepal has Classes 1 to 9 (32 weeks each), and more classes will follow.
+The United Kingdom has Years 1 to 11 (39 weeks a year). Nepal has Classes 1 to 10 (32 weeks each), and more classes will follow.
 
 - `content/countries.js`: the countries. `open:1` opens one, `next:1` marks the one that comes next, `both:1` gives it an English and Nepali switch, `word` and `terms` name its school years and terms.
 - A school year is saved by its number: the country's place in that list times 100, plus the class. Nepal Class 1 is 101, Class 2 is 102, and so on. The United Kingdom keeps 1 to 11.
@@ -24,4 +24,4 @@ The United Kingdom has Years 1 to 11 (39 weeks a year). Nepal has Classes 1 to 9
 
 Nepal Classes 1 to 3 follow the English themes of the Curriculum Development Centre's curriculum for each class. The maths and Hamro Serofero topics follow its primary curriculum document. The Nepali weeks were planned for this game, because the official Nepali list could not be read.
 
-Nepal Classes 4 to 8 have six subjects: maths, English, Nepali, science and technology, social studies and human values, and health, physical and creative arts. Its weeks follow the units of the class books. No unit list was found for the Class 5 or Class 6 health books, so those subjects follow the Class 4 areas one step harder each year. The Class 8 health and sport weeks follow a Class 8 health and physical education book. Class 9 has the five compulsory subjects and computer science, which is optional in Nepal and follows the government curriculum. The passages and questions were written for this game.
+Nepal Classes 4 to 8 have six subjects: maths, English, Nepali, science and technology, social studies and human values, and health, physical and creative arts. Its weeks follow the units of the class books. No unit list was found for the Class 5 or Class 6 health books, so those subjects follow the Class 4 areas one step harder each year. The Class 8 health and sport weeks follow a Class 8 health and physical education book. Classes 9 and 10 have the five compulsory subjects and computer science, which is optional in Nepal and follows the government curriculum. The passages and questions were written for this game.
