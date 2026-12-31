@@ -14,7 +14,8 @@ const NEW = {101:['pics','nepal-kit','nepal1-maths','nepal1-english','nepal1-nep
   105:['pics','nepal-kit','nepal5-maths','nepal5-english','nepal5-nepali','nepal5-science','nepal5-social','nepal5-health'],
   106:['pics','nepal-kit','nepal6-maths','nepal6-english','nepal6-nepali','nepal6-science','nepal6-social','nepal6-health'],
   107:['pics','nepal-kit','nepal7-maths','nepal7-english','nepal7-nepali','nepal7-science','nepal7-social','nepal7-health'],108:['pics','nepal-kit','nepal8-maths','nepal8-english','nepal8-nepali','nepal8-science','nepal8-social','nepal8-health'],109:['pics','nepal-kit','nepal9-maths','nepal9-english','nepal9-nepali','nepal9-science','nepal9-social','nepal9-computing'],110:['pics','nepal-kit','nepal10-maths','nepal10-english','nepal10-nepali','nepal10-science','nepal10-social','nepal10-computing'],
-  111:['pics','nepal-kit','nepal11-maths','nepal11-english','nepal11-nepali','nepal11-social','nepal11-physics','nepal11-chemistry','nepal11-biology','nepal11-computing']};
+  111:['pics','nepal-kit','nepal11-maths','nepal11-english','nepal11-nepali','nepal11-social','nepal11-physics','nepal11-chemistry','nepal11-biology','nepal11-computing'],
+  112:['pics','nepal-kit','nepal12-maths','nepal12-english','nepal12-nepali','nepal12-social','nepal12-physics','nepal12-chemistry','nepal12-biology','nepal12-computing']};
 /* from Year 4, maths and English reuse the question makers of the years before */
 const files = g => {
   if (g >= 100) return NEW[g];
