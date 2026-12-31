@@ -11,7 +11,8 @@ const NEW = {101:['pics','nepal-kit','nepal1-maths','nepal1-english','nepal1-nep
   102:['pics','nepal-kit','nepal2-practice','nepal2-maths','nepal2-english','nepal2-nepali','nepal2-sero'],
   103:['pics','nepal-kit','nepal3-maths','nepal3-english','nepal3-nepali','nepal3-sero'],
   104:['pics','nepal-kit','nepal4-maths','nepal4-english','nepal4-nepali','nepal4-science','nepal4-social','nepal4-health'],
-  105:['pics','nepal-kit','nepal5-maths','nepal5-english','nepal5-nepali','nepal5-science','nepal5-social','nepal5-health']};
+  105:['pics','nepal-kit','nepal5-maths','nepal5-english','nepal5-nepali','nepal5-science','nepal5-social','nepal5-health'],
+  106:['pics','nepal-kit','nepal6-maths','nepal6-english','nepal6-nepali','nepal6-science','nepal6-social','nepal6-health']};
 /* from Year 4, maths and English reuse the question makers of the years before */
 const files = g => {
   if (g >= 100) return NEW[g];
