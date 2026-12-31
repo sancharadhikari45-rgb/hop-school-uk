@@ -6,7 +6,7 @@ if(!Array.isArray(save.racer)||!RACE_WORDS[save.racer[0]]||!RACE_ANIMALS[save.ra
 const racerName=(w,a)=>`${RACE_WORDS[w]} ${RACE_ANIMALS[a][1]}`;
 
 /* ---- the same questions for the same code and round ---- */
-function seeded(text,f){let h=2166136261;for(const ch of text)h=Math.imul(h^ch.charCodeAt(0),16777619);const old=Math.random;Math.random=()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};try{return f()}finally{Math.random=old}}
+function seeded(text,f){let h=2166136261;for(const ch of text)h=Math.imul(h^ch.charCodeAt(0),16777619);const old=Math.random;KIT.same=1;Math.random=()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};try{return f()}finally{Math.random=old;KIT.same=0}}
 /* a code with five numbers starts with the number of the country: 1 is Nepal. Then the rest is the same as for the United Kingdom.
    There the first number of a race code is the year. A code that starts with 0 is Year 10 when its second number is 0 to 4, and Year 11 when it is 5 to 9 */
 const RACE_YEARS=Object.keys(GRADES);

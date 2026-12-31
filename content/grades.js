@@ -28,7 +28,7 @@ const GRADES = {
   9:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
   10:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
   11:['maths','english','science','history','geography','computing','art','dt','music','pe','french','re'],
-  102:['maths','english','nepali','sero']};
+  102:['maths','english','nepali','sero'], 103:['maths','english','nepali','sero']};
 const GRADE_LEVELS = {};
 /* A school year is saved by its number. The United Kingdom uses 1 to 11. Another country adds its own hundred, so Class 2 in Nepal is 102. */
 const landOf = g => COUNTRIES[Math.floor(g/100)], gradeNo = g => g%100, yearsOf = k => Object.keys(GRADES).map(Number).filter(g => Math.floor(g/100) === k);

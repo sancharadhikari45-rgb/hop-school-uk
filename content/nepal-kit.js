@@ -25,8 +25,9 @@ const sort = s => { const G = lines(s).map(([q,l,h]) => ({q:T(q), l:l.split(',')
 const wk = (t,tip,pic,{lv,v,s,f,m=[]}) => { t = T(t); tip = T(tip); const all = [...m], own = q => ({...q, how:q.how || [tip]});
   if (v) all.push(...words(v)); if (s) { const k = sort(s); all.push(k,k) }
   /* questions from a list come out one after another, so none is asked twice before all have been asked */
+  /* KIT.same is on in a race: every phone must draw the same questions, whatever was played before */
   let deck = []; const F = [...(f ? bank(f) : []), ...(lv === undefined ? [] : GRADE_LEVELS[g][subject][lv].q || [])];
-  if (F.length) { const next = () => { if (!deck.length) deck = shuf(F); return own(deck.pop()) }; all.push(...Array(Math.max(1,Math.round(F.length/5))).fill(next)) }
+  if (F.length) { const next = () => { if (KIT.same) return own(pick(F)); if (!deck.length) deck = shuf(F); return own(deck.pop()) }; all.push(...Array(Math.max(1,Math.round(F.length/5))).fill(next)) }
   return {t,tip,pic,make:() => own(pick(all)())} };
 /* a week that looks back at weeks a to b */
 const back = (t,a,b,pic) => ({t:T(t), tip:T('You have seen all of these before. Take your time. ~ यी सबै तिमीले पढिसक्यौ। हतार नगर।'), pic, make:() => COURSE[g][subject][R(a,b)-1].make()});

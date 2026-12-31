@@ -7,7 +7,8 @@ const BASE = ['pics','year2-maths','year2-words','year3','course-maths','course-
 const OLD = ['science','history','geography','computing','art','dt','music','pe','re'].map(s => 'course-' + s);
 const year = (g, list) => list.map(s => `year${g}-${s}`);
 /* other countries: the files of each school year, in order */
-const NEW = {102:['pics','nepal-kit','nepal2-practice','nepal2-maths','nepal2-english','nepal2-nepali','nepal2-sero']};
+const NEW = {102:['pics','nepal-kit','nepal2-practice','nepal2-maths','nepal2-english','nepal2-nepali','nepal2-sero'],
+  103:['pics','nepal-kit','nepal3-maths','nepal3-english','nepal3-nepali','nepal3-sero']};
 /* from Year 4, maths and English reuse the question makers of the years before */
 const files = g => {
   if (g >= 100) return NEW[g];
